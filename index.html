@@ -74,6 +74,13 @@ button,.btn{touch-action:manipulation}
   tbody{display:grid;gap:10px}
   tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff}
   tbody td{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-width:0;padding:4px 0;border:0;text-align:right;font-size:12px;overflow-wrap:anywhere}
+  /* Income rows need a single-column layout: long labels and currency values
+     otherwise collide in the compact two-column mobile card grid. */
+  #incomeRows tr{grid-template-columns:minmax(0,1fr)}
+  #incomeRows td{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:12px}
+  #incomeRows td:before{min-width:0;flex:initial}
+  #incomeRows td.amount{font-size:13px;font-weight:700;white-space:nowrap;overflow-wrap:normal}
+  #incomeRows td:last-child{grid-column:1;justify-content:start;display:flex}
   tbody td:before{content:attr(data-label);color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-align:left;flex:0 0 auto}
   tbody td:last-child,tbody th:last-child{text-align:right}
   tbody td:last-child{grid-column:1/-1;justify-content:flex-start;padding-top:7px;border-top:1px solid var(--line);margin-top:3px}
