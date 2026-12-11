@@ -111,7 +111,7 @@ button,.btn{touch-action:manipulation}
   <section class="page active" id="page-dashboard">
     <div class="notice">Welcome to your first reset. Add your household income and expenses to make this dashboard your own. Demo figures are clearly marked and can be removed in Settings.</div>
     <div class="grid stats">
-      <div class="card"><div class="stat-label">Household income</div><div class="stat-value" id="statIncome">$0</div><div class="stat-foot">This month</div></div>
+      <div class="card"><div class="stat-label">Household income</div><div class="stat-value" id="statIncome">$0</div><div class="stat-foot">Actual income recorded this month</div></div>
       <div class="card"><div class="stat-label">Household expenses</div><div class="stat-value" id="statExpenses">$0</div><div class="stat-foot">This month</div></div>
       <div class="card"><div class="stat-label">Money left</div><div class="stat-value" id="statLeft">$0</div><div class="stat-foot">Income minus expenses</div></div>
       <div class="card"><div class="stat-label">Savings rate</div><div class="stat-value" id="statRate">0%</div><div class="stat-foot">Based on income less expenses</div></div>
@@ -139,7 +139,12 @@ button,.btn{touch-action:manipulation}
 
   <section class="page" id="page-income">
     <div class="section-title"><div><h2>Household income</h2><p>Track money coming into your household.</p></div><button class="btn" data-add="income">＋ Add income</button></div>
-    <div class="card"><div class="toolbar"><select id="incomeMonth"></select></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Source</th><th>Person</th><th>Frequency</th><th>Amount</th><th></th></tr></thead><tbody id="incomeRows"></tbody></table></div></div>
+    <div class="grid two" style="margin-bottom:16px">
+      <div class="card"><div class="stat-label">Recurring monthly income estimate</div><div class="stat-value" id="incomeMonthlyEquivalent">$0</div><div class="stat-foot">Converted from weekly, bi-weekly, monthly and annual entries. One-off income excluded.</div></div>
+      <div class="card"><div class="stat-label">Actual income recorded</div><div class="stat-value" id="incomeActualSelected">$0</div><div class="stat-foot">Cash entries dated in the selected month. One-off income is included.</div></div>
+    </div>
+    <div class="notice">Enter the amount you actually receive for the selected frequency. The monthly estimate converts recurring income for comparison; it does not change your recorded transactions or dashboard cash totals.</div>
+    <div class="card"><div class="toolbar"><select id="incomeMonth"></select></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Source</th><th>Person</th><th>Frequency</th><th>Amount received</th><th>Monthly equivalent</th><th></th></tr></thead><tbody id="incomeRows"></tbody></table></div></div>
   </section>
 
   <section class="page" id="page-expenses">
@@ -148,7 +153,7 @@ button,.btn{touch-action:manipulation}
   </section>
 
   <section class="page" id="page-budget">
-    <div class="section-title"><div><h2>Monthly budget</h2><p>Give every part of your household income a purpose.</p></div><button class="btn" data-add="budget">＋ Add budget line</button></div>
+    <div class="section-title"><div><h2>Monthly budget</h2><p>Give every part of your household income a purpose. Budget amounts are monthly targets.</p></div><button class="btn" data-add="budget">＋ Add budget line</button></div>
     <div class="grid stats">
       <div class="card"><div class="stat-label">Planned budget</div><div class="stat-value" id="budgetPlanned">$0</div></div>
       <div class="card"><div class="stat-label">Actual spending</div><div class="stat-value" id="budgetActual">$0</div></div>
@@ -251,7 +256,24 @@ let recent=[...data.income.map(x=>({...x,kind:'Income',label:x.source,amt:x.amou
 document.getElementById('recentList').innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><div><strong>${esc(x.label)}</strong><small>${esc(x.date)} · ${x.kind}</small></div><span class="amount ${x.amt<0?'negative':'positive'}">${x.amt<0?'−':'+'}${money(Math.abs(x.amt))}</span></div>`).join(''):'<div class="empty">No transactions yet.</div>';
 let goals=data.goals.slice(0,3);document.getElementById('dashGoals').innerHTML=goals.length?goals.map(g=>`<div class="goal"><div class="goal-top"><strong>${esc(g.name)}</strong><small>${money(g.saved)} / ${money(g.target)}</small></div><div class="bar gold"><span style="width:${g.target?Math.min(100,g.saved/g.target*100):0}%"></span></div></div>`).join(''):'<div class="empty">Add a savings goal to see progress here.</div>';
 renderIncome();renderExpenses();renderBudget();renderGoals();renderSettings();renderMoneyDateHistory();renderAgreements();}
-function renderIncome(){let m=document.getElementById('incomeMonth').value||monthNow(),arr=monthFilter(data.income,m);document.getElementById('incomeRows').innerHTML=arr.length?arr.map(x=>`<tr><td data-label="Date">${esc(x.date)}</td><td data-label="Source">${esc(x.source)}</td><td data-label="Person">${esc(x.person)}</td><td data-label="Frequency">${esc(x.frequency)}</td><td data-label="Amount" class="amount">${money(x.amount)}</td><td data-label="Action"><button class="btn danger small" onclick="removeItem('income','${x.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No income recorded for this month.</td></tr>';}
+function monthlyEquivalent(item){
+  const amount=Number(item.amount)||0;
+  switch(String(item.frequency||'Monthly').toLowerCase()){
+    case 'weekly': return amount*52/12;
+    case 'bi-weekly': case 'biweekly': return amount*26/12;
+    case 'annual': case 'annually': case 'yearly': return amount/12;
+    case 'one-off': case 'one off': return 0;
+    case 'monthly': default: return amount;
+  }
+}
+function renderIncome(){
+  let m=document.getElementById('incomeMonth').value||monthNow(),arr=monthFilter(data.income,m);
+  const recurring=arr.reduce((total,x)=>total+monthlyEquivalent(x),0);
+  const actual=sum(arr);
+  document.getElementById('incomeMonthlyEquivalent').textContent=money(recurring);
+  document.getElementById('incomeActualSelected').textContent=money(actual);
+  document.getElementById('incomeRows').innerHTML=arr.length?arr.map(x=>`<tr><td data-label="Date">${esc(x.date)}</td><td data-label="Source">${esc(x.source)}</td><td data-label="Person">${esc(x.person)}</td><td data-label="Frequency">${esc(x.frequency||'Monthly')}</td><td data-label="Amount received" class="amount">${money(x.amount)}</td><td data-label="Monthly equivalent" class="amount">${String(x.frequency||'Monthly').toLowerCase()==='one-off'?'—':money(monthlyEquivalent(x))}</td><td data-label="Action"><button class="btn danger small" onclick="removeItem('income','${x.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No income recorded for this month.</td></tr>';
+}
 function renderExpenses(){let m=document.getElementById('expenseMonth').value||monthNow(),t=document.getElementById('expenseType').value,arr=monthFilter(data.expenses,m).filter(x=>t==='all'||x.type===t);document.getElementById('expenseRows').innerHTML=arr.length?arr.map(x=>`<tr><td data-label="Date">${esc(x.date)}</td><td data-label="Description">${esc(x.description)}</td><td data-label="Category">${esc(x.category)}</td><td data-label="Type"><span class="tag ${x.type==='personal'?'personal':''}">${x.type}</span></td><td data-label="Paid by">${esc(x.paidBy)}</td><td data-label="Amount" class="amount">${money(x.amount)}</td><td data-label="Action"><button class="btn danger small" onclick="removeItem('expenses','${x.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No expenses match this view.</td></tr>';}
 document.getElementById('expenseType').addEventListener('change',renderExpenses);
 function renderBudget(){let m=document.getElementById('budgetMonth').value||monthNow(),actuals={};monthFilter(data.expenses,m).forEach(x=>actuals[x.category]=(actuals[x.category]||0)+Number(x.amount));let planned=sum(data.budgets),actual=sum(monthFilter(data.expenses,m)),rem=planned-actual;document.getElementById('budgetPlanned').textContent=money(planned);document.getElementById('budgetActual').textContent=money(actual);document.getElementById('budgetRemaining').textContent=money(rem);document.getElementById('budgetCount').textContent=data.budgets.length;document.getElementById('budgetRows').innerHTML=data.budgets.length?data.budgets.map(b=>{let a=actuals[b.category]||0,r=b.amount-a,p=b.amount?Math.min(100,a/b.amount*100):0;return `<tr><td data-label="Category"><strong>${esc(b.category)}</strong></td><td data-label="Planned">${money(b.amount)}</td><td data-label="Actual">${money(a)}</td><td data-label="Remaining" class="${r<0?'negative':'positive'}">${money(r)}</td><td data-label="Progress" style="min-width:100px"><div class="bar"><span style="width:${p}%"></span></div></td><td data-label="Action"><button class="btn danger small" onclick="removeItem('budgets','${b.id}')">Delete</button></td></tr>`}).join(''):'<tr><td colspan="6" class="empty">No budget categories yet.</td></tr>';}
@@ -264,7 +286,7 @@ let modalKind='';
 const commonDate=()=>`<div class="field"><label>Date</label><input name="date" type="date" value="${today()}" required></div>`;
 function field(label,name,type='text',extra=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" ${extra}></div>`}
 function selectField(label,name,opts){return `<div class="field"><label>${label}</label><select name="${name}">${opts.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></div>`}
-function openModal(kind){modalKind=kind;let title='',fields='';if(kind==='income'){title='Add household income';fields=commonDate()+field('Income source','source')+selectField('Received by','person',[[data.settings.partner1,data.settings.partner1],[data.settings.partner2,data.settings.partner2],['Both','Both']])+selectField('Frequency','frequency',[['Monthly','Monthly'],['Weekly','Weekly'],['Bi-weekly','Bi-weekly'],['One-off','One-off']])+field('Amount','amount','number','min="0" step="0.01" required');}
+function openModal(kind){modalKind=kind;let title='',fields='';if(kind==='income'){title='Add household income';fields=commonDate()+field('Income source','source')+selectField('Received by','person',[[data.settings.partner1,data.settings.partner1],[data.settings.partner2,data.settings.partner2],['Both','Both']])+selectField('Frequency','frequency',[['Monthly','Monthly'],['Weekly','Weekly'],['Bi-weekly','Bi-weekly'],['Annual','Annual'],['One-off','One-off']])+field('Amount','amount','number','min="0" step="0.01" required');}
 if(kind==='expense'){title='Add household expense';fields=commonDate()+field('Description','description')+selectField('Category','category',[['Housing','Housing'],['Utilities','Utilities'],['Groceries','Groceries'],['Transport','Transport'],['Insurance','Insurance'],['Healthcare','Healthcare'],['Childcare','Childcare'],['Dining','Dining'],['Personal care','Personal care'],['Entertainment','Entertainment'],['Debt payments','Debt payments'],['Other','Other']])+selectField('Expense type','type',[['shared','Shared'],['personal','Personal']])+selectField('Paid by','paidBy',[[data.settings.partner1,data.settings.partner1],[data.settings.partner2,data.settings.partner2],['Joint account','Joint account']])+field('Amount','amount','number','min="0" step="0.01" required');}
 if(kind==='budget'){title='Add monthly budget line';fields=field('Category','category')+field('Planned amount','amount','number','min="0" step="0.01" required');}
 if(kind==='goal'){title='Create a savings goal';fields=field('Goal name','name')+field('Target amount','target','number','min="1" step="0.01" required')+field('Already saved','saved','number','min="0" step="0.01" value="0"');}
