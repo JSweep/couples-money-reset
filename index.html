@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172b25">
+<meta name="format-detection" content="telephone=no">
 <title>Couples Money Reset</title>
 <style>
 :root{--ink:#172b25;--muted:#718078;--paper:#f6f5f0;--card:#fff;--line:#e6e8e1;--green:#315f4d;--mint:#e7f0e9;--gold:#d8b46a;--red:#b65b50;--shadow:0 8px 28px rgba(24,43,35,.06)}
@@ -36,8 +37,54 @@ input,select,textarea{width:100%;padding:10px 11px;border:1px solid #dfe4dc;bord
 .notice{background:#eef3ed;border:1px solid #dce8dc;padding:12px 14px;border-radius:10px;font-size:12px;color:#395644;margin-bottom:16px}
 footer{padding:24px 0;color:var(--muted);font-size:11px}
 .mobile-head{display:none}
-@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;gap:10px}.brand{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.nav .ico{display:none}.side-note{display:none}main{padding:22px 16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
-@media(max-width:560px){.top{align-items:flex-start;flex-direction:column;margin-bottom:20px}.top-actions{width:100%;justify-content:space-between}.stats{gap:9px}.card{padding:15px}.stat-value{font-size:23px}.three{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-title{align-items:flex-start;flex-direction:column}}
+/* Responsive navigation and touch-friendly controls */
+.sidebar{min-width:0}
+.nav button{min-height:44px}
+button,.btn{touch-action:manipulation}
+.table-wrap{-webkit-overflow-scrolling:touch}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:sticky;top:0;z-index:5;padding:8px 12px;gap:8px;box-shadow:0 4px 14px rgba(24,43,35,.10)}
+  .brand{display:none}.nav{display:flex;overflow-x:auto;overflow-y:hidden;gap:5px;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{flex:0 0 auto;white-space:nowrap;padding:9px 12px;font-size:13px}
+  .nav .ico{display:none}.side-note{display:none}
+  main{padding:22px 16px max(24px,env(safe-area-inset-bottom))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  body{font-size:15px}
+  main{padding:17px 12px max(28px,env(safe-area-inset-bottom))}
+  .top{align-items:stretch;flex-direction:column;gap:12px;margin-bottom:18px}
+  .top-actions{width:100%;justify-content:space-between;gap:8px}
+  .top-actions .pill{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .top-actions .btn{flex:0 0 auto;min-height:44px}
+  .stats{gap:9px}.card{padding:14px;border-radius:13px}.stat-value{font-size:22px}
+  .three{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr;gap:10px}.field.full{grid-column:auto}
+  .section-title{align-items:stretch;flex-direction:column;gap:10px;margin-bottom:15px}
+  .section-title>.btn{width:100%;min-height:44px}
+  input,select,textarea{font-size:16px;min-height:44px}
+  textarea{min-height:84px}
+  .btn{min-height:42px}
+  .toolbar{display:grid;grid-template-columns:1fr;gap:8px}.toolbar input,.toolbar select{max-width:none}
+  /* Turn data tables into readable stacked cards instead of forcing sideways scrolling. */
+  .table-wrap{overflow:visible}
+  table{display:block;width:100%;min-width:0;border-collapse:separate}
+  thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  tbody{display:grid;gap:10px}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff}
+  tbody td{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-width:0;padding:4px 0;border:0;text-align:right;font-size:12px;overflow-wrap:anywhere}
+  tbody td:before{content:attr(data-label);color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-align:left;flex:0 0 auto}
+  tbody td:last-child,tbody th:last-child{text-align:right}
+  tbody td:last-child{grid-column:1/-1;justify-content:flex-start;padding-top:7px;border-top:1px solid var(--line);margin-top:3px}
+  tbody td:last-child:before{content:attr(data-label);margin-right:4px}
+  tbody td[colspan]{grid-column:1/-1;justify-content:center;text-align:center;padding:12px 4px}
+  tbody td[colspan]:before{content:none}
+  .modal{align-items:flex-end;padding:0;}
+  .modal-box{width:100%;max-height:88dvh;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:19px 16px max(20px,env(safe-area-inset-bottom))}
+  .modal-actions{position:sticky;bottom:0;background:#fff;padding-top:10px}
+  .history-item{align-items:flex-start}.history-actions{gap:6px}
+}
 </style>
 </head>
 <body>
@@ -204,10 +251,10 @@ let recent=[...data.income.map(x=>({...x,kind:'Income',label:x.source,amt:x.amou
 document.getElementById('recentList').innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><div><strong>${esc(x.label)}</strong><small>${esc(x.date)} · ${x.kind}</small></div><span class="amount ${x.amt<0?'negative':'positive'}">${x.amt<0?'−':'+'}${money(Math.abs(x.amt))}</span></div>`).join(''):'<div class="empty">No transactions yet.</div>';
 let goals=data.goals.slice(0,3);document.getElementById('dashGoals').innerHTML=goals.length?goals.map(g=>`<div class="goal"><div class="goal-top"><strong>${esc(g.name)}</strong><small>${money(g.saved)} / ${money(g.target)}</small></div><div class="bar gold"><span style="width:${g.target?Math.min(100,g.saved/g.target*100):0}%"></span></div></div>`).join(''):'<div class="empty">Add a savings goal to see progress here.</div>';
 renderIncome();renderExpenses();renderBudget();renderGoals();renderSettings();renderMoneyDateHistory();renderAgreements();}
-function renderIncome(){let m=document.getElementById('incomeMonth').value||monthNow(),arr=monthFilter(data.income,m);document.getElementById('incomeRows').innerHTML=arr.length?arr.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.source)}</td><td>${esc(x.person)}</td><td>${esc(x.frequency)}</td><td class="amount">${money(x.amount)}</td><td><button class="btn danger small" onclick="removeItem('income','${x.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No income recorded for this month.</td></tr>';}
-function renderExpenses(){let m=document.getElementById('expenseMonth').value||monthNow(),t=document.getElementById('expenseType').value,arr=monthFilter(data.expenses,m).filter(x=>t==='all'||x.type===t);document.getElementById('expenseRows').innerHTML=arr.length?arr.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.description)}</td><td>${esc(x.category)}</td><td><span class="tag ${x.type==='personal'?'personal':''}">${x.type}</span></td><td>${esc(x.paidBy)}</td><td class="amount">${money(x.amount)}</td><td><button class="btn danger small" onclick="removeItem('expenses','${x.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No expenses match this view.</td></tr>';}
+function renderIncome(){let m=document.getElementById('incomeMonth').value||monthNow(),arr=monthFilter(data.income,m);document.getElementById('incomeRows').innerHTML=arr.length?arr.map(x=>`<tr><td data-label="Date">${esc(x.date)}</td><td data-label="Source">${esc(x.source)}</td><td data-label="Person">${esc(x.person)}</td><td data-label="Frequency">${esc(x.frequency)}</td><td data-label="Amount" class="amount">${money(x.amount)}</td><td data-label="Action"><button class="btn danger small" onclick="removeItem('income','${x.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No income recorded for this month.</td></tr>';}
+function renderExpenses(){let m=document.getElementById('expenseMonth').value||monthNow(),t=document.getElementById('expenseType').value,arr=monthFilter(data.expenses,m).filter(x=>t==='all'||x.type===t);document.getElementById('expenseRows').innerHTML=arr.length?arr.map(x=>`<tr><td data-label="Date">${esc(x.date)}</td><td data-label="Description">${esc(x.description)}</td><td data-label="Category">${esc(x.category)}</td><td data-label="Type"><span class="tag ${x.type==='personal'?'personal':''}">${x.type}</span></td><td data-label="Paid by">${esc(x.paidBy)}</td><td data-label="Amount" class="amount">${money(x.amount)}</td><td data-label="Action"><button class="btn danger small" onclick="removeItem('expenses','${x.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No expenses match this view.</td></tr>';}
 document.getElementById('expenseType').addEventListener('change',renderExpenses);
-function renderBudget(){let m=document.getElementById('budgetMonth').value||monthNow(),actuals={};monthFilter(data.expenses,m).forEach(x=>actuals[x.category]=(actuals[x.category]||0)+Number(x.amount));let planned=sum(data.budgets),actual=sum(monthFilter(data.expenses,m)),rem=planned-actual;document.getElementById('budgetPlanned').textContent=money(planned);document.getElementById('budgetActual').textContent=money(actual);document.getElementById('budgetRemaining').textContent=money(rem);document.getElementById('budgetCount').textContent=data.budgets.length;document.getElementById('budgetRows').innerHTML=data.budgets.length?data.budgets.map(b=>{let a=actuals[b.category]||0,r=b.amount-a,p=b.amount?Math.min(100,a/b.amount*100):0;return `<tr><td><strong>${esc(b.category)}</strong></td><td>${money(b.amount)}</td><td>${money(a)}</td><td class="${r<0?'negative':'positive'}">${money(r)}</td><td style="min-width:100px"><div class="bar"><span style="width:${p}%"></span></div></td><td><button class="btn danger small" onclick="removeItem('budgets','${b.id}')">Delete</button></td></tr>`}).join(''):'<tr><td colspan="6" class="empty">No budget categories yet.</td></tr>';}
+function renderBudget(){let m=document.getElementById('budgetMonth').value||monthNow(),actuals={};monthFilter(data.expenses,m).forEach(x=>actuals[x.category]=(actuals[x.category]||0)+Number(x.amount));let planned=sum(data.budgets),actual=sum(monthFilter(data.expenses,m)),rem=planned-actual;document.getElementById('budgetPlanned').textContent=money(planned);document.getElementById('budgetActual').textContent=money(actual);document.getElementById('budgetRemaining').textContent=money(rem);document.getElementById('budgetCount').textContent=data.budgets.length;document.getElementById('budgetRows').innerHTML=data.budgets.length?data.budgets.map(b=>{let a=actuals[b.category]||0,r=b.amount-a,p=b.amount?Math.min(100,a/b.amount*100):0;return `<tr><td data-label="Category"><strong>${esc(b.category)}</strong></td><td data-label="Planned">${money(b.amount)}</td><td data-label="Actual">${money(a)}</td><td data-label="Remaining" class="${r<0?'negative':'positive'}">${money(r)}</td><td data-label="Progress" style="min-width:100px"><div class="bar"><span style="width:${p}%"></span></div></td><td data-label="Action"><button class="btn danger small" onclick="removeItem('budgets','${b.id}')">Delete</button></td></tr>`}).join(''):'<tr><td colspan="6" class="empty">No budget categories yet.</td></tr>';}
 function renderGoals(){let saved=sum(data.goals.map(x=>({amount:x.saved}))),target=sum(data.goals.map(x=>({amount:x.target})));document.getElementById('savedTotal').textContent=money(saved);document.getElementById('targetTotal').textContent=money(target);document.getElementById('toSave').textContent=money(Math.max(0,target-saved));document.getElementById('goalCount').textContent=data.goals.length;document.getElementById('goalList').innerHTML=data.goals.length?data.goals.map(g=>`<div class="goal"><div class="goal-top"><div><strong>${esc(g.name)}</strong><small style="display:block">${money(g.saved)} saved of ${money(g.target)}</small></div><button class="btn secondary small" onclick="contribute('${g.id}')">＋ Add savings</button></div><div class="bar gold"><span style="width:${g.target?Math.min(100,g.saved/g.target*100):0}%"></span></div><div style="display:flex;justify-content:space-between;margin-top:6px;color:var(--muted);font-size:11px"><span>${g.target?Math.round(g.saved/g.target*100):0}% complete</span><button class="btn danger small" onclick="removeItem('goals','${g.id}')">Delete goal</button></div></div>`).join(''):'<div class="empty">No savings goals yet.</div>';}
 function renderSettings(){document.getElementById('householdName').value=data.settings.name||'';document.getElementById('currency').value=data.settings.currency||'USD';document.getElementById('partner1').value=data.settings.partner1||'';document.getElementById('partner2').value=data.settings.partner2||'';}
 function removeItem(k,i){if(confirm('Delete this item?')){data[k]=data[k].filter(x=>x.id!==i);persist();render();}}
