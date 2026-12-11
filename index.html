@@ -32,7 +32,7 @@ input,select,textarea{width:100%;padding:10px 11px;border:1px solid #dfe4dc;bord
 .empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
 .goal{padding:15px 0;border-bottom:1px solid var(--line)}.goal:last-child{border:0}.goal-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}.goal-top strong{font-size:13px}.goal-top small{color:var(--muted)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field label{font-size:11px;color:var(--muted);font-weight:700}.field.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#10201988;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.open{display:flex}.modal-box{width:min(560px,100%);background:#fff;border-radius:16px;padding:23px;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h3{margin:0;font:500 24px Georgia,serif}.close{border:0;background:#f2f3ef;border-radius:50%;width:32px;height:32px}.modal-actions{display:flex;justify-content:end;gap:8px;margin-top:18px}
-.money-date{background:#f4f2e9;border-radius:12px;padding:16px;margin-bottom:12px}.money-date h3{font-size:14px;margin:0 0 8px}.money-date p{font-size:12px;color:#5e6a62;margin:0 0 10px}.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12px;padding:7px 0}.checkline input{width:auto;margin-top:3px}.history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border-bottom:0}.history-item strong{display:block;font-size:13px}.history-item small{display:block;color:var(--muted);font-size:11px}.history-answer{padding:12px;background:#f7f7f3;border-radius:9px;margin-top:9px}.history-answer strong{font-size:12px}.history-answer p{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 0;color:#46534b}.history-actions{display:flex;gap:7px;flex-wrap:wrap}
+.money-date{background:#f4f2e9;border-radius:12px;padding:16px;margin-bottom:12px}.money-date h3{font-size:14px;margin:0 0 8px}.money-date p{font-size:12px;color:#5e6a62;margin:0 0 10px}.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12px;padding:7px 0}.checkline input{width:auto;margin-top:3px}.history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border-bottom:0}.history-item strong{display:block;font-size:13px}.history-item small{display:block;color:var(--muted);font-size:11px}.history-answer{padding:12px;background:#f7f7f3;border-radius:9px;margin-top:9px}.history-answer strong{font-size:12px}.history-answer p{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 0;color:#46534b}.history-actions{display:flex;gap:7px;flex-wrap:wrap}.agreement-card{padding:13px 0;border-bottom:1px solid var(--line)}.agreement-card:last-child{border-bottom:0}.agreement-card p{margin:6px 0 9px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.agreement-meta{color:var(--muted);font-size:11px}.agreement-card .history-actions{margin-top:9px}
 .notice{background:#eef3ed;border:1px solid #dce8dc;padding:12px 14px;border-radius:10px;font-size:12px;color:#395644;margin-bottom:16px}
 footer{padding:24px 0;color:var(--muted);font-size:11px}
 .mobile-head{display:none}
@@ -134,7 +134,20 @@ footer{padding:24px 0;color:var(--muted);font-size:11px}
         <div class="money-date"><h3>4. Agree on one action · 5 min</h3><p>Choose one realistic action before your next Money Date.</p><label class="field"><textarea id="actionNote" rows="2" placeholder="Our one next step..."></textarea></label></div>
         <button class="btn" id="saveDate">Save this Money Date</button>
       </div>
-      <div class="card"><div class="card-head"><div><h2>Shared agreements</h2><p class="sub">Keep decisions visible and practical.</p></div></div><div class="field"><label>Our current agreement</label><textarea id="agreement" rows="4" placeholder="For example: We will review subscriptions together on Sunday."></textarea></div><div style="margin-top:12px"><button class="btn secondary" id="saveAgreement">Save agreement</button></div><div style="margin-top:24px"><h2 style="margin-bottom:10px">Conversation reminders</h2><div class="checkline">✓ Be curious, not critical.</div><div class="checkline">✓ Talk about the plan, not personal worth.</div><div class="checkline">✓ Make room for different priorities.</div><div class="checkline">✓ Agree on one small next step.</div></div></div>
+      <div class="card">
+        <div class="card-head"><div><h2>Shared agreements</h2><p class="sub">Create, update and keep track of the commitments you make together.</p></div></div>
+        <form id="agreementForm">
+          <div class="field"><label for="agreementText">Agreement</label><textarea id="agreementText" rows="3" placeholder="For example: We will review subscriptions together on Sunday." required></textarea></div>
+          <div class="form-grid" style="margin-top:12px">
+            <div class="field"><label for="agreementDate">Date agreed</label><input id="agreementDate" type="date" required></div>
+            <div class="field"><label for="agreementMoneyDate">Related Money Date (optional)</label><select id="agreementMoneyDate"><option value="">No linked Money Date</option></select></div>
+          </div>
+          <div class="history-actions" style="margin-top:12px"><button class="btn" id="saveAgreement" type="submit">Add agreement</button><button class="btn secondary" id="cancelAgreementEdit" type="button" style="display:none">Cancel edit</button></div>
+        </form>
+        <div style="margin-top:24px"><h3 style="font-size:14px;margin:0 0 8px">Current agreements</h3><div id="activeAgreements"><div class="empty">No active agreements yet. Add your first shared commitment above.</div></div></div>
+        <div style="margin-top:22px"><h3 style="font-size:14px;margin:0 0 8px">Agreement history</h3><div id="completedAgreements"><div class="empty">Completed agreements will appear here.</div></div></div>
+        <div style="margin-top:24px"><h2 style="margin-bottom:10px">Conversation reminders</h2><div class="checkline">✓ Be curious, not critical.</div><div class="checkline">✓ Talk about the plan, not personal worth.</div><div class="checkline">✓ Make room for different priorities.</div><div class="checkline">✓ Agree on one small next step.</div></div>
+      </div>
     </div>
     <div class="card" style="margin-top:16px">
       <div class="card-head"><div><h2>Money Date history</h2><p class="sub">Revisit previous conversations and the decisions you made together.</p></div></div>
@@ -149,7 +162,7 @@ footer{padding:24px 0;color:var(--muted);font-size:11px}
       <div class="card"><h2>Household settings</h2><div class="form-grid" style="margin-top:15px"><div class="field"><label>Household name</label><input id="householdName" placeholder="Our household"></div><div class="field"><label>Currency</label><select id="currency"><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Pound</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option><option value="CHF">CHF — Swiss Franc</option></select></div><div class="field"><label>Partner 1</label><input id="partner1" placeholder="Partner 1"></div><div class="field"><label>Partner 2</label><input id="partner2" placeholder="Partner 2"></div></div><div style="margin-top:14px"><button class="btn" id="saveSettings">Save settings</button></div></div>
       <div class="card"><h2>Back up your data</h2><p class="sub">Your information is stored in this browser on this device. Export a backup regularly.</p><div style="display:flex;gap:9px;flex-wrap:wrap;margin:18px 0"><button class="btn" id="exportData">Download backup</button><button class="btn secondary" id="importButton">Restore backup</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="sub">A backup file contains your household's financial information. Keep it somewhere private.</p><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h2>Demo data</h2><p class="sub">The prototype starts with sample transactions so you can explore the dashboard. Remove them when you're ready to use your own figures.</p><button class="btn danger" id="clearData" style="margin-top:12px">Clear all household data</button></div>
     </div>
-    <div class="card" style="margin-top:16px"><h2>About this prototype</h2><p class="sub">Version 0.1 · Standalone browser prototype. No account, server sync, bank connection or payment processing. Do not enter sensitive real financial information until the production security model is implemented.</p></div>
+    <div class="card" style="margin-top:16px"><h2>About this prototype</h2><p class="sub">Version 0.2 · Standalone browser prototype. No account, server sync, bank connection or payment processing. Do not enter sensitive real financial information until the production security model is implemented.</p></div>
   </section>
   <footer>THE COUPLES MONEY RESET · A practical way to plan money together.</footer>
 </main>
@@ -161,10 +174,19 @@ const KEY='cmr_prototype_v1';
 const today=()=>new Date().toISOString().slice(0,10);
 const monthNow=()=>today().slice(0,7);
 const id=()=>Math.random().toString(36).slice(2,10);
-const blank=()=>({settings:{name:'Our household',currency:'USD',partner1:'Partner 1',partner2:'Partner 2'},income:[],expenses:[],budgets:[],goals:[],moneyDates:[],agreement:''});
-function sample(){let d=monthNow();return {settings:{name:'Our household',currency:'USD',partner1:'Alex',partner2:'Sam'},income:[{id:id(),date:d+'-01',source:'Monthly salary',person:'Alex',frequency:'Monthly',amount:3400},{id:id(),date:d+'-01',source:'Monthly salary',person:'Sam',frequency:'Monthly',amount:2800}],expenses:[{id:id(),date:d+'-02',description:'Rent / mortgage',category:'Housing',type:'shared',paidBy:'Alex',amount:1550},{id:id(),date:d+'-04',description:'Groceries',category:'Groceries',type:'shared',paidBy:'Sam',amount:460},{id:id(),date:d+'-06',description:'Electricity & water',category:'Utilities',type:'shared',paidBy:'Alex',amount:190},{id:id(),date:d+'-08',description:'Transport',category:'Transport',type:'personal',paidBy:'Sam',amount:180},{id:id(),date:d+'-10',description:'Eating out',category:'Dining',type:'shared',paidBy:'Alex',amount:120}],budgets:[{id:id(),category:'Housing',amount:1600},{id:id(),category:'Groceries',amount:550},{id:id(),category:'Utilities',amount:250},{id:id(),category:'Transport',amount:300},{id:id(),category:'Dining',amount:180},{id:id(),category:'Savings',amount:500}],goals:[{id:id(),name:'Emergency fund',target:5000,saved:1250},{id:id(),name:'Summer holiday',target:2500,saved:650}],moneyDates:[],agreement:''};}
+const blank=()=>({settings:{name:'Our household',currency:'USD',partner1:'Partner 1',partner2:'Partner 2'},income:[],expenses:[],budgets:[],goals:[],moneyDates:[],agreements:[],agreement:''});
+function sample(){let d=monthNow();return {settings:{name:'Our household',currency:'USD',partner1:'Alex',partner2:'Sam'},income:[{id:id(),date:d+'-01',source:'Monthly salary',person:'Alex',frequency:'Monthly',amount:3400},{id:id(),date:d+'-01',source:'Monthly salary',person:'Sam',frequency:'Monthly',amount:2800}],expenses:[{id:id(),date:d+'-02',description:'Rent / mortgage',category:'Housing',type:'shared',paidBy:'Alex',amount:1550},{id:id(),date:d+'-04',description:'Groceries',category:'Groceries',type:'shared',paidBy:'Sam',amount:460},{id:id(),date:d+'-06',description:'Electricity & water',category:'Utilities',type:'shared',paidBy:'Alex',amount:190},{id:id(),date:d+'-08',description:'Transport',category:'Transport',type:'personal',paidBy:'Sam',amount:180},{id:id(),date:d+'-10',description:'Eating out',category:'Dining',type:'shared',paidBy:'Alex',amount:120}],budgets:[{id:id(),category:'Housing',amount:1600},{id:id(),category:'Groceries',amount:550},{id:id(),category:'Utilities',amount:250},{id:id(),category:'Transport',amount:300},{id:id(),category:'Dining',amount:180},{id:id(),category:'Savings',amount:500}],goals:[{id:id(),name:'Emergency fund',target:5000,saved:1250},{id:id(),name:'Summer holiday',target:2500,saved:650}],moneyDates:[],agreements:[],agreement:''};}
 let data;
 try{data=JSON.parse(localStorage.getItem(KEY))||sample();}catch(e){data=sample();}
+function normalizeData(){
+  if(!Array.isArray(data.moneyDates))data.moneyDates=[];
+  if(!Array.isArray(data.agreements))data.agreements=[];
+  // Preserve the old single-agreement field by migrating it once into the new history.
+  if(String(data.agreement||'').trim() && data.agreements.length===0){
+    data.agreements.push({id:id(),text:String(data.agreement),date:'',status:'active',moneyDateId:'',legacy:true});
+  }
+}
+normalizeData();
 function persist(){localStorage.setItem(KEY,JSON.stringify(data));}
 function money(n){return new Intl.NumberFormat(undefined,{style:'currency',currency:data.settings.currency||'USD',maximumFractionDigits:0}).format(Number(n)||0)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -181,7 +203,7 @@ document.getElementById('statIncome').textContent=money(inc);document.getElement
 let recent=[...data.income.map(x=>({...x,kind:'Income',label:x.source,amt:x.amount})),...data.expenses.map(x=>({...x,kind:'Expense',label:x.description,amt:-x.amount}))].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
 document.getElementById('recentList').innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><div><strong>${esc(x.label)}</strong><small>${esc(x.date)} · ${x.kind}</small></div><span class="amount ${x.amt<0?'negative':'positive'}">${x.amt<0?'−':'+'}${money(Math.abs(x.amt))}</span></div>`).join(''):'<div class="empty">No transactions yet.</div>';
 let goals=data.goals.slice(0,3);document.getElementById('dashGoals').innerHTML=goals.length?goals.map(g=>`<div class="goal"><div class="goal-top"><strong>${esc(g.name)}</strong><small>${money(g.saved)} / ${money(g.target)}</small></div><div class="bar gold"><span style="width:${g.target?Math.min(100,g.saved/g.target*100):0}%"></span></div></div>`).join(''):'<div class="empty">Add a savings goal to see progress here.</div>';
-renderIncome();renderExpenses();renderBudget();renderGoals();renderSettings();renderMoneyDateHistory();document.getElementById('agreement').value=data.agreement||'';}
+renderIncome();renderExpenses();renderBudget();renderGoals();renderSettings();renderMoneyDateHistory();renderAgreements();}
 function renderIncome(){let m=document.getElementById('incomeMonth').value||monthNow(),arr=monthFilter(data.income,m);document.getElementById('incomeRows').innerHTML=arr.length?arr.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.source)}</td><td>${esc(x.person)}</td><td>${esc(x.frequency)}</td><td class="amount">${money(x.amount)}</td><td><button class="btn danger small" onclick="removeItem('income','${x.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No income recorded for this month.</td></tr>';}
 function renderExpenses(){let m=document.getElementById('expenseMonth').value||monthNow(),t=document.getElementById('expenseType').value,arr=monthFilter(data.expenses,m).filter(x=>t==='all'||x.type===t);document.getElementById('expenseRows').innerHTML=arr.length?arr.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.description)}</td><td>${esc(x.category)}</td><td><span class="tag ${x.type==='personal'?'personal':''}">${x.type}</span></td><td>${esc(x.paidBy)}</td><td class="amount">${money(x.amount)}</td><td><button class="btn danger small" onclick="removeItem('expenses','${x.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No expenses match this view.</td></tr>';}
 document.getElementById('expenseType').addEventListener('change',renderExpenses);
@@ -205,7 +227,57 @@ document.getElementById('closeModal').onclick=closeModal;document.getElementById
 document.getElementById('itemForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target).entries());if(['income','expense'].includes(modalKind))f.amount=Number(f.amount);if(modalKind==='income')data.income.push({...f,id:id()});if(modalKind==='expense')data.expenses.push({...f,id:id()});if(modalKind==='budget'){f.amount=Number(f.amount);data.budgets.push({...f,id:id()});}if(modalKind==='goal'){f.target=Number(f.target);f.saved=Number(f.saved||0);data.goals.push({...f,id:id()});}persist();closeModal();render();};
 document.getElementById('quickAdd').onclick=()=>openModal('expense');
 document.getElementById('saveSettings').onclick=()=>{data.settings={name:document.getElementById('householdName').value,currency:document.getElementById('currency').value,partner1:document.getElementById('partner1').value||'Partner 1',partner2:document.getElementById('partner2').value||'Partner 2'};persist();render();alert('Household settings saved.');};
-document.getElementById('saveAgreement').onclick=()=>{data.agreement=document.getElementById('agreement').value;persist();alert('Agreement saved.');};
+let editingAgreementId=null;
+function renderAgreements(){
+  const active=document.getElementById('activeAgreements');
+  const completed=document.getElementById('completedAgreements');
+  const select=document.getElementById('agreementMoneyDate');
+  const selected=select.value;
+  const dates=[...(data.moneyDates||[])].map((x,i)=>({...x,_index:i})).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  select.innerHTML='<option value="">No linked Money Date</option>'+dates.map(x=>`<option value="${esc(x.id||String(x._index))}">${esc(x.date||'Undated Money Date')} · ${esc((x.action||'').slice(0,45))}</option>`).join('');
+  if(dates.some(x=>(x.id||String(x._index))===selected))select.value=selected;
+  const makeCard=(a)=>{
+    const linked=(data.moneyDates||[]).find((m,i)=>(a.moneyDateId||'')===(m.id||String(i)));
+    const dateLabel=a.date?esc(a.date):'Date not recorded';
+    return `<div class="agreement-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong>${esc(dateLabel)}</strong><span class="tag ${a.status==='completed'?'personal':''}">${a.status==='completed'?'Completed':'Active'}</span></div><p>${esc(a.text)}</p><div class="agreement-meta">${linked?'Linked Money Date: '+esc(linked.date||'Undated'):a.legacy?'Imported from your previous saved agreement':'No linked Money Date'}</div><div class="history-actions"><button class="btn secondary small" onclick="editAgreement('${esc(a.id)}')">Edit</button>${a.status==='active'?`<button class="btn secondary small" onclick="setAgreementStatus('${esc(a.id)}','completed')">Mark completed</button>`:`<button class="btn secondary small" onclick="setAgreementStatus('${esc(a.id)}','active')">Reactivate</button>`}</div></div>`;
+  };
+  const current=(data.agreements||[]).filter(a=>a.status!=='completed').sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const past=(data.agreements||[]).filter(a=>a.status==='completed').sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  active.innerHTML=current.length?current.map(makeCard).join(''):'<div class="empty">No active agreements yet. Add your first shared commitment above.</div>';
+  completed.innerHTML=past.length?past.map(makeCard).join(''):'<div class="empty">Completed agreements will appear here.</div>';
+}
+window.editAgreement=function(key){
+  const a=(data.agreements||[]).find(x=>x.id===key);if(!a)return;
+  editingAgreementId=key;
+  document.getElementById('agreementText').value=a.text||'';
+  document.getElementById('agreementDate').value=a.date||'';
+  document.getElementById('agreementMoneyDate').value=a.moneyDateId||'';
+  document.getElementById('saveAgreement').textContent='Save changes';
+  document.getElementById('cancelAgreementEdit').style.display='inline-block';
+  document.getElementById('agreementForm').scrollIntoView({behavior:'smooth',block:'center'});
+};
+window.setAgreementStatus=function(key,status){
+  const a=(data.agreements||[]).find(x=>x.id===key);if(!a)return;
+  a.status=status; a.updatedAt=today(); persist(); renderAgreements();
+};
+function resetAgreementForm(){editingAgreementId=null;document.getElementById('agreementForm').reset();document.getElementById('agreementDate').value=today();document.getElementById('saveAgreement').textContent='Add agreement';document.getElementById('cancelAgreementEdit').style.display='none';}
+document.getElementById('agreementForm').onsubmit=e=>{
+  e.preventDefault();
+  const text=document.getElementById('agreementText').value.trim();
+  if(!text)return;
+  const date=document.getElementById('agreementDate').value;
+  const moneyDateId=document.getElementById('agreementMoneyDate').value;
+  if(editingAgreementId){
+    const a=data.agreements.find(x=>x.id===editingAgreementId);if(!a)return;
+    a.text=text;a.date=date;a.moneyDateId=moneyDateId;a.updatedAt=today();
+  }else{
+    data.agreements.push({id:id(),text,date,status:'active',moneyDateId,createdAt:today()});
+  }
+  // Keep the legacy field for backwards compatibility with older exports.
+  data.agreement=text;
+  persist();resetAgreementForm();renderAgreements();
+};
+document.getElementById('cancelAgreementEdit').onclick=resetAgreementForm;
 function renderMoneyDateHistory(){
   const host=document.getElementById('moneyDateHistory');
   const entries=[...(data.moneyDates||[])].map((x,i)=>({...x,_index:i})).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b._index-a._index);
@@ -230,9 +302,9 @@ document.getElementById('saveDate').onclick=()=>{
 };
 document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='couples-money-reset-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);};
 document.getElementById('importButton').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.settings||!Array.isArray(x.income)||!Array.isArray(x.expenses))throw Error();data=x;persist();render();alert('Backup restored.');}catch(err){alert('This backup file is not valid.');}e.target.value='';};
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.settings||!Array.isArray(x.income)||!Array.isArray(x.expenses))throw Error();data=x;normalizeData();persist();render();alert('Backup restored.');}catch(err){alert('This backup file is not valid.');}e.target.value='';};
 document.getElementById('clearData').onclick=()=>{if(confirm('This permanently clears all data saved by this prototype in this browser. Download a backup first if needed.')){data=blank();persist();render();alert('Household data cleared.');}};
-render();
+render();document.getElementById('agreementDate').value=today();
 </script>
 </body>
 </html>
