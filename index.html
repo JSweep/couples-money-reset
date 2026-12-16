@@ -169,6 +169,77 @@ footer{padding-bottom:32px}
  .modal-box{border-radius:20px 20px 0 0}
 }
 
+
+/* v2 visual refresh: crisp, playful, icon-led */
+:root{--ink:#1d3028;--muted:#78877e;--paper:#f4f6f1;--card:#fff;--line:#e6ebe4;--green:#2f654d;--mint:#e8f4eb;--gold:#e4b85e;--red:#c45f55;--shadow:0 7px 22px rgba(31,59,43,.055);--soft:#f0f5ef;--blue:#dcebf1;--lav:#eee8f6}
+body{background:radial-gradient(circle at 90% 0%,#edf4e9 0,transparent 28%),var(--paper);letter-spacing:-.01em}
+.sidebar{background:linear-gradient(160deg,#1d382d,#244a38);box-shadow:8px 0 30px rgba(25,55,39,.06)}
+.brand strong{letter-spacing:-.045em}
+.nav button{border-radius:12px;transition:background .18s,transform .18s}
+.nav button:hover{transform:translateX(2px)}
+.nav button.active{background:#ffffff1b;box-shadow:inset 3px 0 #e4b85e}
+.nav .ico{width:22px;height:22px;display:inline-grid;place-items:center;flex:0 0 22px}
+.nav .ico svg,.mini-icon svg,.btn svg,.stat-icon svg{width:18px;height:18px;display:block}
+main{max-width:1600px}
+h1{font-size:clamp(31px,4vw,43px);letter-spacing:-.055em}
+.card{border-radius:19px;border-color:#e8ede6;box-shadow:0 5px 18px rgba(31,59,43,.045);transition:transform .18s,box-shadow .18s}
+.card:hover{box-shadow:0 10px 26px rgba(31,59,43,.075)}
+.stats .card{position:relative;overflow:hidden;padding:20px}
+.stats .card:after{content:"";position:absolute;width:82px;height:82px;border-radius:50%;right:-27px;top:-30px;background:var(--mint);opacity:.85}
+.stats .card:nth-child(2):after{background:#f8edda}.stats .card:nth-child(3):after{background:#e8edf8}.stats .card:nth-child(4):after{background:#f0eafa}
+.stat-label{display:flex;align-items:center;gap:8px;font-weight:650}
+.stat-icon{width:29px;height:29px;border-radius:10px;background:var(--mint);display:inline-grid;place-items:center;color:var(--green)}
+.stats .card:nth-child(2) .stat-icon{background:#f8edda;color:#9a702c}
+.stats .card:nth-child(3) .stat-icon{background:#e8edf8;color:#55718f}
+.stats .card:nth-child(4) .stat-icon{background:#f0eafa;color:#79649a}
+.stat-value{font-size:clamp(23px,2.4vw,30px);letter-spacing:-.055em}
+.btn{border-radius:11px;box-shadow:0 3px 8px rgba(31,70,49,.09);transition:transform .16s,filter .16s}
+.btn:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.btn.secondary{box-shadow:none;background:#f7f9f6}
+.btn svg{vertical-align:middle;margin-right:5px;width:15px;height:15px}
+.pill{background:#fff;border-color:#e7ece5}
+.tag{border-radius:8px}
+.section-title h2,.card h2{letter-spacing:-.025em}
+input,select,textarea{border-radius:11px;border-color:#e1e8df}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #4c8b6220}
+.notice{border-radius:13px;background:#edf5ed;border-color:#dcebdd}
+.chart-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:16px;margin:0 0 17px}
+.chart-card{min-height:280px}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.chart-head h2{font-size:16px;margin:0}
+.chart-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.chart-key{width:8px;height:8px;border-radius:50%;display:inline-block}
+.chart-svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-empty{min-height:170px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.donut-wrap{display:flex;align-items:center;gap:18px;min-height:180px}
+.donut{width:142px;height:142px;border-radius:50%;flex:0 0 142px;position:relative;background:conic-gradient(#2f654d 0 25%,#e4b85e 25% 48%,#8ca9bd 48% 68%,#b5a2cf 68% 84%,#e7a18d 84% 100%)}
+.donut:after{content:"";position:absolute;inset:23px;border-radius:50%;background:#fff}
+.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1;font-size:11px;color:var(--muted)}
+.donut-center strong{font-size:17px;color:var(--ink)}
+.donut-legend{display:grid;gap:8px;min-width:0;flex:1}
+.donut-legend div{display:flex;justify-content:space-between;gap:8px;font-size:11px;min-width:0}
+.donut-legend span:first-child{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.donut-legend b{white-space:nowrap;font-size:11px}
+.action-icon{width:30px;height:30px;display:inline-grid;place-items:center;border-radius:9px;background:#f0f5ef;color:var(--green)}
+.empty{border-radius:12px}
+@media(max-width:900px){.chart-grid{grid-template-columns:1fr}.chart-card{min-height:0}}
+@media(max-width:560px){
+ .sidebar{background:#203d30;padding:7px 8px max(8px,env(safe-area-inset-bottom))}
+ .nav{justify-content:space-between;gap:2px}
+ .nav button{display:flex;flex-direction:column;gap:3px;flex:1 1 0;min-width:0;padding:6px 3px;font-size:9px;min-height:52px;border-radius:10px}
+ .nav .ico{width:21px;height:21px;flex:0 0 21px}
+ .nav .ico svg{width:19px;height:19px}
+ .nav button.active{box-shadow:inset 0 -2px #e4b85e}
+ main{padding-bottom:112px}
+ .chart-card{padding:15px}
+ .donut-wrap{gap:12px}
+ .donut{width:118px;height:118px;flex-basis:118px}
+ .donut:after{inset:20px}
+ .donut-center strong{font-size:15px}
+}
+
 </style>
 </head>
 <body>
@@ -176,29 +247,41 @@ footer{padding-bottom:32px}
 <aside class="sidebar">
   <div class="brand"><small>THE</small><strong>Couples<br>Money Reset</strong></div>
   <nav class="nav" id="nav">
-    <button class="active" data-page="dashboard"><span class="ico">◫</span>Dashboard</button>
-    <button data-page="income"><span class="ico">↗</span>Income</button>
-    <button data-page="expenses"><span class="ico">↘</span>Expenses</button>
-    <button data-page="budget"><span class="ico">▤</span>Monthly budget</button>
-    <button data-page="savings"><span class="ico">◇</span>Savings goals</button>
-    <button data-page="moneydate"><span class="ico">♡</span>Money Date</button>
-    <button data-page="settings"><span class="ico">⚙</span>Settings & backup</button>
+    <button class="active" data-page="dashboard"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>Dashboard</button>
+    <button data-page="income"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6 4 3 6-8"/><path d="M14 6h6v6"/></svg></span>Income</button>
+    <button data-page="expenses"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7l6 6 4-3 6 8"/><path d="M14 18h6v-6"/></svg></span>Expenses</button>
+    <button data-page="budget"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Monthly budget</button>
+    <button data-page="savings"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/></svg></span>Savings goals</button>
+    <button data-page="moneydate"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Money Date</button>
+    <button data-page="settings"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.1l-.2.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.6-1l-.2.1-3-1.7.1-.2a1.7 1.7 0 0 0-.1-1.8l-.1-.2v-3.4l.2-.1a1.7 1.7 0 0 0 1-1.6l-.1-.2 1.7-3 .2.1a1.7 1.7 0 0 0 1.8-.1l.2-.1h3.4l.1.2a1.7 1.7 0 0 0 1.6 1l.2-.1 3 1.7-.1.2a1.7 1.7 0 0 0 .1 1.8l.1.2v3.4z"/></svg></span>Settings & backup</button>
   </nav>
   <div class="side-note"><b>Your money. One shared plan.</b>Small, regular conversations can make money feel more manageable.</div>
 </aside>
 <main>
   <header class="top">
     <div><div class="eyebrow" id="eyebrow">YOUR HOUSEHOLD AT A GLANCE</div><h1 id="pageTitle">Good evening.</h1></div>
-    <div class="top-actions"><span class="pill" id="monthLabel"></span><button class="btn" id="quickAdd">＋ Add transaction</button></div>
+    <div class="top-actions"><span class="pill" id="monthLabel"></span><button class="btn" id="quickAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Add transaction</button></div>
   </header>
 
   <section class="page active" id="page-dashboard">
     <div class="notice">Welcome to your first reset. Add your household income and expenses to make this dashboard your own. Demo figures are clearly marked and can be removed in Settings.</div>
     <div class="grid stats">
-      <div class="card"><div class="stat-label">Household income</div><div class="stat-value" id="statIncome">€0</div><div class="stat-foot">Actual income recorded this month</div></div>
-      <div class="card"><div class="stat-label">Household expenses</div><div class="stat-value" id="statExpenses">€0</div><div class="stat-foot">This month</div></div>
-      <div class="card"><div class="stat-label">Money left</div><div class="stat-value" id="statLeft">€0</div><div class="stat-foot">Income minus expenses</div></div>
-      <div class="card"><div class="stat-label">Savings rate</div><div class="stat-value" id="statRate">0%</div><div class="stat-foot">Based on income less expenses</div></div>
+      <div class="card"><div class="stat-label"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>Household income</div><div class="stat-value" id="statIncome">€0</div><div class="stat-foot">Actual income recorded this month</div></div>
+      <div class="card"><div class="stat-label"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M7 3v4m10-4v4M5 7l1 14h12l1-14"/><path d="M9 11v6m6-6v6"/></svg></span>Household expenses</div><div class="stat-value" id="statExpenses">€0</div><div class="stat-foot">This month</div></div>
+      <div class="card"><div class="stat-label"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18v13H3z"/><path d="M3 7l3-3h12l3 3M16 13h5"/></svg></span>Money left</div><div class="stat-value" id="statLeft">€0</div><div class="stat-foot">Income minus expenses</div></div>
+      <div class="card"><div class="stat-label"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17"/><path d="M7 15l4-4 3 2 6-7"/></svg></span>Savings rate</div><div class="stat-value" id="statRate">0%</div><div class="stat-foot">Based on income less expenses</div></div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="card chart-card">
+        <div class="chart-head"><div><h2>Money in vs. money out</h2><p>Six-month overview of your household cash flow</p></div><span class="tag">6 months</span></div>
+        <div id="cashflowChart"><div class="chart-empty">Add income and expenses to see your cash-flow trend.</div></div>
+        <div class="chart-legend"><span><i class="chart-key" style="background:#2f654d"></i>Income</span><span><i class="chart-key" style="background:#e4b85e"></i>Expenses</span></div>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-head"><div><h2>Where it goes</h2><p>Spending by category this month</p></div><span class="action-icon" aria-hidden="true">⌁</span></div>
+        <div id="categoryChart"><div class="chart-empty">Your spending breakdown will appear here.</div></div>
+      </div>
     </div>
     <div class="grid two">
       <div class="card">
@@ -334,12 +417,41 @@ document.getElementById('nav').addEventListener('click',e=>{let b=e.target.close
 document.addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(b)go(b.dataset.go);let a=e.target.closest('[data-add]');if(a)openModal(a.dataset.add);});
 function fillMonthSelect(el){if(!el)return;let val=el.value||monthNow();let opts=[];for(let i=-6;i<=6;i++){let d=new Date();d.setDate(1);d.setMonth(d.getMonth()+i);let v=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');opts.push(`<option value="${v}">${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</option>`)}el.innerHTML=opts.join('');el.value=val;}
 ['incomeMonth','expenseMonth','budgetMonth'].forEach(x=>{let el=document.getElementById(x);fillMonthSelect(el);el.addEventListener('change',render)});
+
+const chartPalette=['#2f654d','#e4b85e','#88a9bb','#a995c7','#e39a83','#8aa58a','#d2a7b9'];
+function monthKeyOffset(offset){
+  const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+offset);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+}
+function renderCharts(){
+  const months=Array.from({length:6},(_,i)=>monthKeyOffset(i-5));
+  const points=months.map(m=>({m,label:new Date(Number(m.slice(0,4)),Number(m.slice(5,7))-1,1).toLocaleDateString(undefined,{month:'short'}),income:sum(monthFilter(data.income,m)),expenses:sum(monthFilter(data.expenses,m))}));
+  const host=document.getElementById('cashflowChart');
+  const max=Math.max(1,...points.flatMap(p=>[p.income,p.expenses]));
+  const w=620,h=190,left=42,right=12,top=12,bottom=30,innerW=w-left-right,innerH=h-top-bottom;
+  const y=v=>top+innerH-(v/max)*innerH;
+  const x=i=>left+(innerW/(points.length-1))*i;
+  const grid=[0,.5,1].map(t=>{const yy=top+innerH*(1-t);return `<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="#edf1eb" stroke-dasharray="3 5"/><text x="${left-8}" y="${yy+4}" text-anchor="end" fill="#9aa69d" font-size="10">${t===0?'0':(max*t>=1000?(max*t/1000).toFixed(1)+'k':Math.round(max*t))}</text>`}).join('');
+  const line=(key,color)=>`<polyline points="${points.map((p,i)=>`${x(i)},${y(p[key])}`).join(' ')}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`+
+    points.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p[key])}" r="4" fill="${color}" stroke="#fff" stroke-width="2"/>`).join('');
+  const labels=points.map((p,i)=>`<text x="${x(i)}" y="${h-7}" text-anchor="middle" fill="#89968d" font-size="10">${p.label}</text>`).join('');
+  host.innerHTML=`<svg class="chart-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Income and expenses over the last six months">${grid}${line('income','#2f654d')}${line('expenses','#e4b85e')}${labels}</svg>`;
+  const categories={};monthFilter(data.expenses,monthNow()).forEach(e=>{const k=e.category||'Other';categories[k]=(categories[k]||0)+(Number(e.amount)||0)});
+  const entries=Object.entries(categories).sort((a,b)=>b[1]-a[1]);
+  const catHost=document.getElementById('categoryChart'),total=entries.reduce((a,b)=>a+b[1],0);
+  if(!entries.length||!total){catHost.innerHTML='<div class="chart-empty">No expenses recorded this month yet.<br>Once you add some, your category chart appears here.</div>';return;}
+  let cursor=0;const slices=entries.map((e,i)=>{const start=cursor;cursor+=e[1]/total*100;return `${chartPalette[i%chartPalette.length]} ${start}% ${cursor}%`});
+  const shown=entries.slice(0,5),other=entries.slice(5).reduce((a,b)=>a+b[1],0);
+  const legend=shown.map((e,i)=>`<div><span><i class="chart-key" style="background:${chartPalette[i%chartPalette.length]}"></i>${esc(e[0])}</span><b>${money(e[1])}</b></div>`).join('')+(other?`<div><span><i class="chart-key" style="background:#c9d2c9"></i>Other</span><b>${money(other)}</b></div>`:'');
+  catHost.innerHTML=`<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${slices.join(',')})"><div class="donut-center"><strong>${money(total)}</strong><span>spent</span></div></div><div class="donut-legend">${legend}</div></div>`;
+}
+
 function render(){document.getElementById('monthLabel').textContent=new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'});let m=monthNow(),inc=sum(monthFilter(data.income,m)),exp=sum(monthFilter(data.expenses,m)),left=inc-exp,rate=inc?Math.max(-100,Math.round(left/inc*100)):0;
 document.getElementById('statIncome').textContent=money(inc);document.getElementById('statExpenses').textContent=money(exp);document.getElementById('statLeft').textContent=money(left);document.getElementById('statLeft').className='stat-value '+(left<0?'negative':'positive');document.getElementById('statRate').textContent=rate+'%';document.getElementById('spendAmount').textContent=money(exp);document.getElementById('incomeSmall').textContent=money(inc);document.getElementById('expenseSmall').textContent=money(exp);document.getElementById('leftSmall').textContent=money(left);document.getElementById('spendBar').style.width=(inc?Math.min(100,exp/inc*100):0)+'%';document.getElementById('spendTag').textContent=inc&&exp>inc?'Over income':inc?'Within income':'Add income';document.getElementById('leftSmall').className='amount '+(left<0?'negative':'positive');
 let recent=[...data.income.map(x=>({...x,kind:'Income',label:x.source,amt:x.amount})),...data.expenses.map(x=>({...x,kind:'Expense',label:x.description,amt:-x.amount}))].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
 document.getElementById('recentList').innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><div><strong>${esc(x.label)}</strong><small>${esc(x.date)} · ${x.kind}</small></div><span class="amount ${x.amt<0?'negative':'positive'}">${x.amt<0?'−':'+'}${money(Math.abs(x.amt))}</span></div>`).join(''):'<div class="empty">No transactions yet.</div>';
 let goals=data.goals.slice(0,3);document.getElementById('dashGoals').innerHTML=goals.length?goals.map(g=>`<div class="goal"><div class="goal-top"><strong>${esc(g.name)}</strong><small>${money(g.saved)} / ${money(g.target)}</small></div><div class="bar gold"><span style="width:${g.target?Math.min(100,g.saved/g.target*100):0}%"></span></div></div>`).join(''):'<div class="empty">Add a savings goal to see progress here.</div>';
-renderIncome();renderExpenses();renderBudget();renderGoals();renderSettings();renderMoneyDateHistory();renderAgreements();}
+renderIncome();renderExpenses();renderBudget();renderGoals();renderSettings();renderMoneyDateHistory();renderAgreements();renderCharts();}
 function monthlyEquivalent(item){
   const amount=Number(item.amount)||0;
   switch(String(item.frequency||'Monthly').toLowerCase()){
