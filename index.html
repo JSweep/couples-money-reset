@@ -240,6 +240,79 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #4c8b6220}
  .donut-center strong{font-size:15px}
 }
 
+
+/* V3 — polished mobile-first navigation and refined premium finish */
+:root{
+ --ink:#1d3028;--muted:#75847a;--paper:#f4f6f2;--card:#ffffff;
+ --line:#e5ebe4;--green:#285b43;--mint:#e9f3eb;--gold:#dcb45f;
+ --red:#b95850;--shadow:0 12px 34px rgba(27,54,39,.065);
+}
+body{background:linear-gradient(180deg,#f1f5ef 0,#f7f8f5 42%,#f3f6f2 100%)}
+.sidebar{background:linear-gradient(165deg,#19382b 0%,#244d39 100%)}
+.card{border-radius:20px;box-shadow:0 8px 26px rgba(34,61,44,.045);border-color:#e7ece6}
+.card-head{align-items:flex-start}
+.card h2{letter-spacing:-.035em}
+.stat-value{font-variant-numeric:tabular-nums}
+.notice{line-height:1.65}
+.chart-card{overflow:hidden}
+.chart-head .tag{white-space:nowrap}
+.btn{font-weight:700;letter-spacing:-.01em}
+.btn:active{transform:translateY(0) scale(.98)}
+/* Desktop navigation remains a full sidebar. */
+@media(max-width:900px){
+ .app{display:block}
+ .sidebar{
+   position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;
+   z-index:30;padding:8px 8px max(8px,env(safe-area-inset-bottom));
+   border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(20,48,33,.16);
+   background:rgba(28,64,46,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ }
+ .brand,.side-note{display:none}
+ .nav{
+   display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;
+   width:100%;overflow:visible;padding:0;align-items:stretch;
+ }
+ .nav button{
+   display:flex;flex-direction:column;justify-content:center;align-items:center;
+   gap:4px;min-width:0;width:100%;min-height:58px;padding:6px 1px;
+   border-radius:12px;white-space:normal;text-align:center;line-height:1.05;
+   font-size:9px;overflow:hidden;
+ }
+ .nav button.active{background:#ffffff18;box-shadow:inset 0 -2px var(--gold);color:#fff}
+ .nav button:hover{transform:none}
+ .nav .ico{display:grid;width:22px;height:22px;flex:0 0 22px}
+ .nav .ico svg{width:20px;height:20px}
+ .nav-label{
+   display:block;width:100%;min-width:0;max-width:100%;
+   font-size:8.5px;line-height:1.05;white-space:normal;
+   overflow-wrap:anywhere;word-break:normal;text-align:center;
+ }
+ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+@media(max-width:560px){
+ .sidebar{padding:7px 6px max(8px,env(safe-area-inset-bottom))}
+ .nav{grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+ .nav button{min-height:56px;padding:5px 0;gap:4px}
+ .nav-label{font-size:8px;letter-spacing:-.025em}
+ .nav .ico{width:21px;height:21px;flex-basis:21px}
+ .nav .ico svg{width:19px;height:19px}
+ main{padding:17px 12px calc(100px + env(safe-area-inset-bottom))}
+ .top{gap:10px}
+ .top-actions{align-items:center}
+ .top-actions .btn{min-height:46px;padding:10px 13px}
+ .stats{gap:10px}
+ .stats .card{min-height:150px;padding:15px}
+ .stat-label{font-size:11px;gap:6px}
+ .stat-icon{width:27px;height:27px}
+ .stat-value{font-size:clamp(20px,5.6vw,25px);overflow-wrap:anywhere}
+ .stat-foot{font-size:10px;line-height:1.4}
+ .chart-grid{gap:12px}
+ .chart-card{padding:15px}
+ .chart-head h2{font-size:15px}
+ .chart-head p{font-size:11px}
+ .donut-wrap{align-items:center}
+}
+
 </style>
 </head>
 <body>
@@ -247,20 +320,20 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #4c8b6220}
 <aside class="sidebar">
   <div class="brand"><small>THE</small><strong>Couples<br>Money Reset</strong></div>
   <nav class="nav" id="nav">
-    <button class="active" data-page="dashboard"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>Dashboard</button>
-    <button data-page="income"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6 4 3 6-8"/><path d="M14 6h6v6"/></svg></span>Income</button>
-    <button data-page="expenses"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7l6 6 4-3 6 8"/><path d="M14 18h6v-6"/></svg></span>Expenses</button>
-    <button data-page="budget"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Monthly budget</button>
-    <button data-page="savings"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/></svg></span>Savings goals</button>
-    <button data-page="moneydate"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Money Date</button>
-    <button data-page="settings"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.1l-.2.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.6-1l-.2.1-3-1.7.1-.2a1.7 1.7 0 0 0-.1-1.8l-.1-.2v-3.4l.2-.1a1.7 1.7 0 0 0 1-1.6l-.1-.2 1.7-3 .2.1a1.7 1.7 0 0 0 1.8-.1l.2-.1h3.4l.1.2a1.7 1.7 0 0 0 1.6 1l.2-.1 3 1.7-.1.2a1.7 1.7 0 0 0 .1 1.8l.1.2v3.4z"/></svg></span>Settings & backup</button>
+    <button class="active" data-page="dashboard"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span><span class="nav-label">Home</span></button>
+    <button data-page="income"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6 4 3 6-8"/><path d="M14 6h6v6"/></svg></span><span class="nav-label">Income</span></button>
+    <button data-page="expenses"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7l6 6 4-3 6 8"/><path d="M14 18h6v-6"/></svg></span><span class="nav-label">Spend</span></button>
+    <button data-page="budget"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="nav-label">Budget</span></button>
+    <button data-page="savings"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/></svg></span><span class="nav-label">Goals</span></button>
+    <button data-page="moneydate"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="nav-label">Money Date</span></button>
+    <button data-page="settings"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.1l-.2.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.6-1l-.2.1-3-1.7.1-.2a1.7 1.7 0 0 0-.1-1.8l-.1-.2v-3.4l.2-.1a1.7 1.7 0 0 0 1-1.6l-.1-.2 1.7-3 .2.1a1.7 1.7 0 0 0 1.8-.1l.2-.1h3.4l.1.2a1.7 1.7 0 0 0 1.6 1l.2-.1 3 1.7-.1.2a1.7 1.7 0 0 0 .1 1.8l.1.2v3.4z"/></svg></span><span class="nav-label">Settings</span></button>
   </nav>
   <div class="side-note"><b>Your money. One shared plan.</b>Small, regular conversations can make money feel more manageable.</div>
 </aside>
 <main>
   <header class="top">
     <div><div class="eyebrow" id="eyebrow">YOUR HOUSEHOLD AT A GLANCE</div><h1 id="pageTitle">Good evening.</h1></div>
-    <div class="top-actions"><span class="pill" id="monthLabel"></span><button class="btn" id="quickAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Add transaction</button></div>
+    <div class="top-actions"><span class="pill" id="monthLabel"><span aria-hidden="true">◷ </span></span><button class="btn" id="quickAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Add transaction</button></div>
   </header>
 
   <section class="page active" id="page-dashboard">
