@@ -527,7 +527,13 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function sum(a){return a.reduce((x,y)=>x+(Number(y.amount)||0),0)}
 function monthFilter(arr,m){return arr.filter(x=>(x.date||'').slice(0,7)===m)}
 let currentPage='dashboard';
-function go(page){currentPage=page;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));let titles={dashboard:'Good evening.',income:'Income for your household',expenses:'Where your money goes',budget:'Plan your month together',savings:'Make room for your goals',moneydate:'A better money conversation',settings:'Make this space yours'};document.getElementById('pageTitle').textContent=titles[page];document.getElementById('eyebrow').textContent=page==='dashboard'?'YOUR HOUSEHOLD AT A GLANCE':page.toUpperCase().replace('MONEYDATE','MONEY DATE');render();}
+function getTimeGreeting(){
+  const hour=new Date().getHours(); // Uses the device's local time zone.
+  if(hour>=5 && hour<12) return 'Good morning.';
+  if(hour>=12 && hour<18) return 'Good afternoon.';
+  return 'Good evening.';
+}
+function go(page){currentPage=page;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));let titles={dashboard:getTimeGreeting(),income:'Income for your household',expenses:'Where your money goes',budget:'Plan your month together',savings:'Make room for your goals',moneydate:'A better money conversation',settings:'Make this space yours'};document.getElementById('pageTitle').textContent=titles[page];document.getElementById('eyebrow').textContent=page==='dashboard'?'YOUR HOUSEHOLD AT A GLANCE':page.toUpperCase().replace('MONEYDATE','MONEY DATE');render();}
 document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
 document.addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(b)go(b.dataset.go);let a=e.target.closest('[data-add]');if(a)openModal(a.dataset.add);});
 function fillMonthSelect(el){if(!el)return;let val=el.value||monthNow();let opts=[];for(let i=-6;i<=6;i++){let d=new Date();d.setDate(1);d.setMonth(d.getMonth()+i);let v=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');opts.push(`<option value="${v}">${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</option>`)}el.innerHTML=opts.join('');el.value=val;}
@@ -561,7 +567,7 @@ function renderCharts(){
   catHost.innerHTML=`<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${slices.join(',')})"><div class="donut-center"><strong>${money(total)}</strong><span>spent</span></div></div><div class="donut-legend">${legend}</div></div>`;
 }
 
-function render(){document.getElementById('monthLabel').textContent=new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'});let m=monthNow(),inc=sum(monthFilter(data.income,m)),exp=sum(monthFilter(data.expenses,m)),left=inc-exp,rate=inc?Math.max(-100,Math.round(left/inc*100)):0;
+function render(){if(currentPage==='dashboard')document.getElementById('pageTitle').textContent=getTimeGreeting();document.getElementById('monthLabel').textContent=new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'});let m=monthNow(),inc=sum(monthFilter(data.income,m)),exp=sum(monthFilter(data.expenses,m)),left=inc-exp,rate=inc?Math.max(-100,Math.round(left/inc*100)):0;
 document.getElementById('statIncome').textContent=money(inc);document.getElementById('statExpenses').textContent=money(exp);document.getElementById('statLeft').textContent=money(left);document.getElementById('statLeft').className='stat-value '+(left<0?'negative':'positive');document.getElementById('statRate').textContent=rate+'%';document.getElementById('spendAmount').textContent=money(exp);document.getElementById('incomeSmall').textContent=money(inc);document.getElementById('expenseSmall').textContent=money(exp);document.getElementById('leftSmall').textContent=money(left);document.getElementById('spendBar').style.width=(inc?Math.min(100,exp/inc*100):0)+'%';document.getElementById('spendTag').textContent=inc&&exp>inc?'Over income':inc?'Within income':'Add income';document.getElementById('leftSmall').className='amount '+(left<0?'negative':'positive');
 let recent=[...data.income.map(x=>({...x,kind:'Income',label:x.source,amt:x.amount})),...data.expenses.map(x=>({...x,kind:'Expense',label:x.description,amt:-x.amount}))].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
 document.getElementById('recentList').innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><div><strong>${esc(x.label)}</strong><small>${esc(x.date)} · ${x.kind}</small></div><span class="amount ${x.amt<0?'negative':'positive'}">${x.amt<0?'−':'+'}${money(Math.abs(x.amt))}</span></div>`).join(''):'<div class="empty">No transactions yet.</div>';
@@ -774,6 +780,7 @@ document.getElementById('itemForm').onsubmit=e=>{
    editingBudgetId=null;
  }
  persist();closeModal();render();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentPage==='dashboard')document.getElementById('pageTitle').textContent=getTimeGreeting();});
 };
 render();document.getElementById('agreementDate').value=today();
 </script>
