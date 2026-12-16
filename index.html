@@ -313,6 +313,36 @@ body{background:linear-gradient(180deg,#f1f5ef 0,#f7f8f5 42%,#f3f6f2 100%)}
  .donut-wrap{align-items:center}
 }
 
+
+/* V4 bug fixes: modal stacking, safe-area scrolling and quick-add choice */
+.modal{z-index:80;overscroll-behavior:contain}
+.modal-box{overscroll-behavior:contain;scrollbar-width:thin}
+.modal-actions{position:sticky;bottom:-1px;z-index:2;background:#fff;padding:12px 0 2px;margin-top:18px;border-top:1px solid #edf0eb}
+#quickChoiceModal{z-index:90}
+.quick-choice-box{max-width:480px}
+.quick-choice-box .eyebrow{font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:800;margin:0 0 5px}
+.quick-choice-actions{display:grid;gap:11px}
+.quick-choice-btn{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:15px;border:1px solid var(--line);border-radius:15px;background:#fff;color:var(--ink);min-height:76px}
+.quick-choice-btn:active{transform:scale(.99)}
+.quick-choice-btn strong{display:block;font-size:15px}
+.quick-choice-btn small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.quick-choice-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;font-size:24px;font-weight:700}
+.income-choice .quick-choice-icon{background:#e8f3eb;color:#2f654d}
+.expense-choice .quick-choice-icon{background:#fbf0df;color:#a47731}
+.choice-arrow{margin-left:auto;font-size:25px;color:#9aa69d}
+@media(max-width:900px){
+ .modal{align-items:flex-end;padding:0;z-index:80}
+ .modal-box{width:100%;max-width:none;max-height:calc(100dvh - env(safe-area-inset-top) - 8px);padding:22px 18px calc(22px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+ .modal-head{position:sticky;top:-1px;background:#fff;padding:2px 0 12px;z-index:3}
+ .modal-actions{position:sticky;bottom:calc(-1 * env(safe-area-inset-bottom));padding:13px 0 calc(8px + env(safe-area-inset-bottom));margin:15px 0 -8px;background:linear-gradient(#fff 85%,#fff);box-shadow:0 -8px 18px rgba(30,55,40,.035)}
+ .modal-actions .btn{min-height:48px;min-width:100px}
+ .quick-choice-box{max-height:60dvh}
+}
+@media(max-width:560px){
+ .modal-box{padding-left:17px;padding-right:17px}
+ .modal-head h3{font-size:25px}
+}
+
 </style>
 </head>
 <body>
@@ -460,6 +490,18 @@ body{background:linear-gradient(180deg,#f1f5ef 0,#f7f8f5 42%,#f3f6f2 100%)}
 </main>
 </div>
 
+<div class="modal" id="quickChoiceModal" aria-hidden="true">
+  <div class="modal-box quick-choice-box" role="dialog" aria-modal="true" aria-labelledby="quickChoiceTitle">
+    <div class="modal-head">
+      <div><p class="eyebrow">QUICK ADD</p><h3 id="quickChoiceTitle">What would you like to add?</h3></div>
+      <button class="close" type="button" id="closeQuickChoice" aria-label="Close">×</button>
+    </div>
+    <div class="quick-choice-actions">
+      <button type="button" class="quick-choice-btn income-choice" id="quickAddIncome"><span class="quick-choice-icon">↗</span><span><strong>Add income</strong><small>Record money coming in</small></span><span class="choice-arrow">›</span></button>
+      <button type="button" class="quick-choice-btn expense-choice" id="quickAddExpense"><span class="quick-choice-icon">↘</span><span><strong>Add expense</strong><small>Record money going out</small></span><span class="choice-arrow">›</span></button>
+    </div>
+  </div>
+</div>
 <div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">Add item</h3><button class="close" id="closeModal">×</button></div><form id="itemForm"><div class="form-grid" id="formFields"></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelModal">Cancel</button><button class="btn" type="submit">Save</button></div></form></div></div>
 <script>
 const KEY='cmr_prototype_v1';
@@ -572,16 +614,22 @@ function selectField(label,name,opts){return `<div class="field"><label>${label}
 let editingBudgetId=null;
 const budgetCategories=[['Housing','Housing'],['Utilities','Utilities'],['Groceries','Groceries'],['Transport','Transport'],['Insurance','Insurance'],['Healthcare','Healthcare'],['Childcare','Childcare'],['Dining','Dining'],['Personal care','Personal care'],['Entertainment','Entertainment'],['Debt payments','Debt payments'],['Savings','Savings'],['Other','Other']];
 function budgetCategoryField(){return `<div class="field"><label>Category</label><select name="category" required><option value="" disabled selected>Select a category</option>${budgetCategories.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></div>`;}
-function openModal(kind){modalKind=kind;if(kind!=='budget')editingBudgetId=null;let title='',fields='';if(kind==='income'){title='Add household income';fields=commonDate()+field('Income source','source')+selectField('Received by','person',[[data.settings.partner1,data.settings.partner1],[data.settings.partner2,data.settings.partner2],['Both','Both']])+`<div class="field"><label>Frequency</label><select name="frequency" id="incomeFrequency"><option value="Monthly">Monthly</option><option value="Weekly">Weekly</option><option value="Bi-weekly">Bi-weekly</option><option value="Annual">Annual (once per year)</option><option value="One-off">One-off</option></select></div><div class="field full"><label id="incomeAmountLabel" for="incomeAmount">Amount received per month</label><input id="incomeAmount" name="amount" type="number" min="0" step="0.01" inputmode="decimal" required><small id="incomeAmountHint" style="color:var(--muted);font-size:11px">Enter the amount you receive each month.</small></div>`;}
+function openModal(kind){modalKind=kind;if(kind!=='budget')editingBudgetId=null;document.getElementById('itemForm').reset();let title='',fields='';if(kind==='income'){title='Add household income';fields=commonDate()+field('Income source','source')+selectField('Received by','person',[[data.settings.partner1,data.settings.partner1],[data.settings.partner2,data.settings.partner2],['Both','Both']])+`<div class="field"><label>Frequency</label><select name="frequency" id="incomeFrequency"><option value="Monthly">Monthly</option><option value="Weekly">Weekly</option><option value="Bi-weekly">Bi-weekly</option><option value="Annual">Annual (once per year)</option><option value="One-off">One-off</option></select></div><div class="field full"><label id="incomeAmountLabel" for="incomeAmount">Amount received per month</label><input id="incomeAmount" name="amount" type="number" min="0" step="0.01" inputmode="decimal" required><small id="incomeAmountHint" style="color:var(--muted);font-size:11px">Enter the amount you receive each month.</small></div>`;}
 if(kind==='expense'){title='Add household expense';fields=commonDate()+field('Description','description')+selectField('Category','category',[['Housing','Housing'],['Utilities','Utilities'],['Groceries','Groceries'],['Transport','Transport'],['Insurance','Insurance'],['Healthcare','Healthcare'],['Childcare','Childcare'],['Dining','Dining'],['Personal care','Personal care'],['Entertainment','Entertainment'],['Debt payments','Debt payments'],['Other','Other']])+selectField('Expense type','type',[['shared','Shared'],['personal','Personal']])+selectField('Paid by','paidBy',[[data.settings.partner1,data.settings.partner1],[data.settings.partner2,data.settings.partner2],['Joint account','Joint account']])+field('Amount','amount','number','min="0" step="0.01" required');}
 if(kind==='budget'){title=editingBudgetId?'Edit monthly budget line':'Add monthly budget line';fields=budgetCategoryField()+field('Planned monthly amount','amount','number','min="0" step="0.01" required');}
 if(kind==='goal'){title='Create a savings goal';fields=field('Goal name','name')+field('Target amount','target','number','min="1" step="0.01" required')+field('Already saved','saved','number','min="0" step="0.01" value="0"');}
-document.getElementById('modalTitle').textContent=title;document.getElementById('formFields').innerHTML=fields;if(kind==='income'){const frequency=document.getElementById('incomeFrequency');const updateAmountHelp=()=>{const f=frequency.value;const labels={Monthly:['Amount received per month','Enter the amount you receive each month.'],Weekly:['Amount received per week','Enter one normal weekly payment. The app converts it to a monthly estimate (× 52 ÷ 12).'], 'Bi-weekly':['Amount received every two weeks','Enter one payment received every two weeks. The app converts it to a monthly estimate (× 26 ÷ 12).'],Annual:['Total amount received per year','Enter the full yearly amount. The app divides it by 12 to calculate the monthly equivalent.'],'One-off':['One-off amount received','Enter the full one-time amount. It is included in actual income but excluded from recurring monthly estimates.']};const [label,hint]=labels[f]||labels.Monthly;document.getElementById('incomeAmountLabel').textContent=label;document.getElementById('incomeAmountHint').textContent=hint;};frequency.addEventListener('change',updateAmountHelp);updateAmountHelp();}document.getElementById('modal').classList.add('open');}
+document.getElementById('modalTitle').textContent=title;document.getElementById('formFields').innerHTML=fields;if(kind==='income'){const frequency=document.getElementById('incomeFrequency');const updateAmountHelp=()=>{const f=frequency.value;const labels={Monthly:['Amount received per month','Enter the amount you receive each month.'],Weekly:['Amount received per week','Enter one normal weekly payment. The app converts it to a monthly estimate (× 52 ÷ 12).'], 'Bi-weekly':['Amount received every two weeks','Enter one payment received every two weeks. The app converts it to a monthly estimate (× 26 ÷ 12).'],Annual:['Total amount received per year','Enter the full yearly amount. The app divides it by 12 to calculate the monthly equivalent.'],'One-off':['One-off amount received','Enter the full one-time amount. It is included in actual income but excluded from recurring monthly estimates.']};const [label,hint]=labels[f]||labels.Monthly;document.getElementById('incomeAmountLabel').textContent=label;document.getElementById('incomeAmountHint').textContent=hint;};frequency.addEventListener('change',updateAmountHelp);updateAmountHelp();}document.getElementById('modal').classList.add('open');document.getElementById('modal').setAttribute('aria-hidden','false');}
 window.editBudget=function(key){const item=data.budgets.find(x=>x.id===key);if(!item)return;editingBudgetId=key;openModal('budget');const category=document.querySelector('#itemForm [name=category]');if(![...category.options].some(o=>o.value===item.category)){category.add(new Option(item.category,item.category));}category.value=item.category;document.querySelector('#itemForm [name=amount]').value=item.amount;};
-function closeModal(){document.getElementById('modal').classList.remove('open');editingBudgetId=null}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.getElementById('modal').setAttribute('aria-hidden','true');document.getElementById('itemForm').reset();editingBudgetId=null}
 document.getElementById('closeModal').onclick=closeModal;document.getElementById('cancelModal').onclick=closeModal;
 document.getElementById('itemForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target).entries());if(['income','expense'].includes(modalKind))f.amount=Number(f.amount);if(modalKind==='income')data.income.push({...f,id:id()});if(modalKind==='expense')data.expenses.push({...f,id:id()});if(modalKind==='budget'){f.amount=Number(f.amount);const duplicate=data.budgets.some(x=>x.id!==editingBudgetId&&String(x.category).toLowerCase()===String(f.category).toLowerCase());if(duplicate){alert('A budget line already exists for this category. Edit the existing line instead.');return;}if(editingBudgetId){const existing=data.budgets.find(x=>x.id===editingBudgetId);if(existing){existing.category=f.category;existing.amount=f.amount;}}else{data.budgets.push({...f,id:id()});}editingBudgetId=null;}if(modalKind==='goal'){f.target=Number(f.target);f.saved=Number(f.saved||0);data.goals.push({...f,id:id()});}persist();closeModal();render();};
-document.getElementById('quickAdd').onclick=()=>openModal('expense');
+document.getElementById('quickAdd').onclick=()=>openQuickChoice();
+function openQuickChoice(){document.getElementById('quickChoiceModal').classList.add('open');document.getElementById('quickChoiceModal').setAttribute('aria-hidden','false');}
+function closeQuickChoice(){document.getElementById('quickChoiceModal').classList.remove('open');document.getElementById('quickChoiceModal').setAttribute('aria-hidden','true');}
+document.getElementById('closeQuickChoice').onclick=closeQuickChoice;
+document.getElementById('quickAddIncome').onclick=()=>{closeQuickChoice();openModal('income');};
+document.getElementById('quickAddExpense').onclick=()=>{closeQuickChoice();openModal('expense');};
+document.getElementById('quickChoiceModal').addEventListener('click',e=>{if(e.target.id==='quickChoiceModal')closeQuickChoice();});
 document.getElementById('saveSettings').onclick=()=>{data.settings={name:document.getElementById('householdName').value,currency:document.getElementById('currency').value,partner1:document.getElementById('partner1').value||'Partner 1',partner2:document.getElementById('partner2').value||'Partner 2'};persist();render();alert('Household settings saved.');};
 let editingAgreementId=null;
 function renderAgreements(){
