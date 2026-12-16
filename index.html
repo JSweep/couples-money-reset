@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#172b25">
 <meta name="format-detection" content="telephone=no">
 <title>Couples Money Reset</title>
 <style>
-:root{--ink:#172b25;--muted:#718078;--paper:#f6f5f0;--card:#fff;--line:#e6e8e1;--green:#315f4d;--mint:#e7f0e9;--gold:#d8b46a;--red:#b65b50;--shadow:0 8px 28px rgba(24,43,35,.06)}
+:root{--ink:#20352c;--muted:#77847c;--paper:#f5f6f1;--card:#fff;--line:#e7ebe4;--green:#315f4d;--mint:#eaf2eb;--gold:#c9a65e;--red:#b65b50;--shadow:0 10px 32px rgba(30,54,43,.055);--soft:#f0f3ed}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 .app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}
@@ -95,6 +95,80 @@ button,.btn{touch-action:manipulation}
   .modal-actions{position:sticky;bottom:0;background:#fff;padding-top:10px}
   .history-item{align-items:flex-start}.history-actions{gap:6px}
 }
+
+/* PREMIUM LIGHT REDESIGN */
+body{background:var(--paper);color:var(--ink);letter-spacing:-.01em}
+.app{grid-template-columns:260px minmax(0,1fr)}
+.sidebar{background:linear-gradient(165deg,#20392f 0%,#172b25 100%);padding:30px 19px;gap:30px}
+.brand strong{font-size:25px;line-height:1.08;letter-spacing:-.04em}
+.brand small{color:#c1d0c4}
+.nav{gap:7px}
+.nav button{border-radius:12px;padding:13px 14px;min-height:48px;color:#c5d2c9;transition:background .18s ease,transform .18s ease}
+.nav button.active{background:#ffffff1a;color:#fff;box-shadow:inset 3px 0 #d9bd7a}
+.nav button:hover{background:#ffffff12}
+.nav .ico{font-size:17px}
+.side-note{border-color:#ffffff26;background:#ffffff09;line-height:1.55}
+main{padding:38px clamp(20px,4vw,60px);max-width:1600px}
+.top{margin-bottom:34px}
+h1{font-size:clamp(32px,4vw,43px);letter-spacing:-.045em}
+.eyebrow{letter-spacing:.16em;color:#829087}
+.pill{background:#fff;border-color:var(--line);color:#65736a;padding:9px 14px}
+.btn{border-radius:11px;padding:11px 16px;box-shadow:0 3px 8px #315f4d12;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px #315f4d20}
+.btn.secondary{box-shadow:none;background:#fff}
+.card{border-radius:18px;padding:21px;box-shadow:var(--shadow);border-color:#e9ede7}
+.stats{gap:14px}
+.stat-label{font-size:12px;font-weight:650;letter-spacing:.015em}
+.stat-value{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.045em}
+.card h2{letter-spacing:-.02em}
+.section-title h2{font-size:30px;letter-spacing:-.035em}
+.notice{border-radius:13px;background:#edf3ec;border-color:#e0e9df;line-height:1.6}
+input,select,textarea{border-radius:10px;border-color:#dfe6de;padding:11px 12px}
+input:focus,select:focus,textarea:focus{border-color:#6f927c;box-shadow:0 0 0 3px #315f4d14}
+.bar{background:#edf1eb;height:10px}
+.tag{padding:5px 9px}
+.table-wrap table{border-collapse:separate;border-spacing:0}
+th{padding:13px 11px;background:#f8f9f6}
+td{padding:14px 11px}
+tbody tr:hover td{background:#fbfcfa}
+.modal-box{border-radius:20px;box-shadow:0 24px 80px #10201930}
+.modal-head h3{font-size:27px}
+.money-date{background:#f5f6f1;border:1px solid #edf0e9;border-radius:14px;padding:17px}
+.goal{padding:17px 0}
+.history-answer{background:#f5f7f3}
+footer{padding-bottom:32px}
+#quickAdd{min-height:44px}
+@media(max-width:900px){
+ .app{display:block}
+ .sidebar{position:relative;top:auto;padding:14px 16px 10px;gap:0;box-shadow:none}
+ .brand{display:block;padding:0 4px 12px}
+ .brand small{font-size:9px}
+ .brand strong{font-size:19px;line-height:1}
+ .nav{display:flex;overflow-x:auto;gap:6px;padding:3px 0 5px;scroll-snap-type:x proximity}
+ .nav button{flex:0 0 auto;min-height:42px;padding:9px 12px;font-size:12px;scroll-snap-align:start}
+ .nav .ico{display:inline;width:auto;font-size:14px}
+ .side-note{display:none}
+ main{padding:23px 18px max(34px,env(safe-area-inset-bottom))}
+}
+@media(max-width:560px){
+ body{font-size:14px}
+ .sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:20;background:#20392f;padding:8px 10px max(8px,env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(20,40,30,.16)}
+ .brand{display:none}
+ .nav{gap:5px;justify-content:flex-start}
+ .nav button{font-size:11px;padding:8px 11px;min-height:42px}
+ main{padding:19px 13px 104px}
+ .top{gap:11px;margin-bottom:20px}
+ .top-actions{gap:8px}
+ .top-actions .pill{font-size:11px}
+ .top-actions .btn{min-height:44px}
+ .stats{gap:9px}
+ .card{padding:15px;border-radius:15px}
+ .stat-value{font-size:22px}
+ .section-title h2{font-size:26px}
+ .btn{min-height:42px}
+ .modal-box{border-radius:20px 20px 0 0}
+}
+
 </style>
 </head>
 <body>
@@ -121,20 +195,20 @@ button,.btn{touch-action:manipulation}
   <section class="page active" id="page-dashboard">
     <div class="notice">Welcome to your first reset. Add your household income and expenses to make this dashboard your own. Demo figures are clearly marked and can be removed in Settings.</div>
     <div class="grid stats">
-      <div class="card"><div class="stat-label">Household income</div><div class="stat-value" id="statIncome">$0</div><div class="stat-foot">Actual income recorded this month</div></div>
-      <div class="card"><div class="stat-label">Household expenses</div><div class="stat-value" id="statExpenses">$0</div><div class="stat-foot">This month</div></div>
-      <div class="card"><div class="stat-label">Money left</div><div class="stat-value" id="statLeft">$0</div><div class="stat-foot">Income minus expenses</div></div>
+      <div class="card"><div class="stat-label">Household income</div><div class="stat-value" id="statIncome">€0</div><div class="stat-foot">Actual income recorded this month</div></div>
+      <div class="card"><div class="stat-label">Household expenses</div><div class="stat-value" id="statExpenses">€0</div><div class="stat-foot">This month</div></div>
+      <div class="card"><div class="stat-label">Money left</div><div class="stat-value" id="statLeft">€0</div><div class="stat-foot">Income minus expenses</div></div>
       <div class="card"><div class="stat-label">Savings rate</div><div class="stat-value" id="statRate">0%</div><div class="stat-foot">Based on income less expenses</div></div>
     </div>
     <div class="grid two">
       <div class="card">
         <div class="card-head"><div><h2>Monthly spending</h2><p class="sub">Your expenses compared with your monthly income</p></div><span class="tag" id="spendTag">On track</span></div>
-        <div style="display:flex;justify-content:space-between;margin:18px 0 8px;font-size:12px"><span>Spent</span><strong id="spendAmount">$0</strong></div>
+        <div style="display:flex;justify-content:space-between;margin:18px 0 8px;font-size:12px"><span>Spent</span><strong id="spendAmount">€0</strong></div>
         <div class="bar"><span id="spendBar" style="width:0%"></span></div>
         <div class="legend"><span><i class="dot"></i>Expenses</span><span><i class="dot gold"></i>Remaining</span></div>
-        <div class="rowitem" style="margin-top:12px"><div><strong>Monthly income</strong><small>Combined household income</small></div><span class="amount" id="incomeSmall">$0</span></div>
-        <div class="rowitem"><div><strong>Monthly expenses</strong><small>Shared and personal spending</small></div><span class="amount" id="expenseSmall">$0</span></div>
-        <div class="rowitem"><div><strong>Available after expenses</strong><small>Before any unrecorded spending</small></div><span class="amount positive" id="leftSmall">$0</span></div>
+        <div class="rowitem" style="margin-top:12px"><div><strong>Monthly income</strong><small>Combined household income</small></div><span class="amount" id="incomeSmall">€0</span></div>
+        <div class="rowitem"><div><strong>Monthly expenses</strong><small>Shared and personal spending</small></div><span class="amount" id="expenseSmall">€0</span></div>
+        <div class="rowitem"><div><strong>Available after expenses</strong><small>Before any unrecorded spending</small></div><span class="amount positive" id="leftSmall">€0</span></div>
       </div>
       <div class="card">
         <div class="card-head"><div><h2>Recent activity</h2><p class="sub">Latest transactions</p></div><button class="btn secondary small" data-go="expenses">View all</button></div>
@@ -150,8 +224,8 @@ button,.btn{touch-action:manipulation}
   <section class="page" id="page-income">
     <div class="section-title"><div><h2>Household income</h2><p>Track money coming into your household.</p></div><button class="btn" data-add="income">＋ Add income</button></div>
     <div class="grid two" style="margin-bottom:16px">
-      <div class="card"><div class="stat-label">Recurring monthly income estimate</div><div class="stat-value" id="incomeMonthlyEquivalent">$0</div><div class="stat-foot">Converted from weekly, bi-weekly, monthly and annual entries. One-off income excluded.</div></div>
-      <div class="card"><div class="stat-label">Actual income recorded</div><div class="stat-value" id="incomeActualSelected">$0</div><div class="stat-foot">Cash entries dated in the selected month. One-off income is included.</div></div>
+      <div class="card"><div class="stat-label">Recurring monthly income estimate</div><div class="stat-value" id="incomeMonthlyEquivalent">€0</div><div class="stat-foot">Converted from weekly, bi-weekly, monthly and annual entries. One-off income excluded.</div></div>
+      <div class="card"><div class="stat-label">Actual income recorded</div><div class="stat-value" id="incomeActualSelected">€0</div><div class="stat-foot">Cash entries dated in the selected month. One-off income is included.</div></div>
     </div>
     <div class="notice">Enter the amount you actually receive for the selected frequency. The monthly estimate converts recurring income for comparison; it does not change your recorded transactions or dashboard cash totals.</div>
     <div class="card"><div class="toolbar"><select id="incomeMonth"></select></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Source</th><th>Person</th><th>Frequency</th><th>Amount received</th><th>Monthly equivalent</th><th></th></tr></thead><tbody id="incomeRows"></tbody></table></div></div>
@@ -165,9 +239,9 @@ button,.btn{touch-action:manipulation}
   <section class="page" id="page-budget">
     <div class="section-title"><div><h2>Monthly budget</h2><p>Give every part of your household income a purpose. Budget amounts are monthly targets.</p></div><button class="btn" data-add="budget">＋ Add budget line</button></div>
     <div class="grid stats">
-      <div class="card"><div class="stat-label">Planned budget</div><div class="stat-value" id="budgetPlanned">$0</div></div>
-      <div class="card"><div class="stat-label">Actual spending</div><div class="stat-value" id="budgetActual">$0</div></div>
-      <div class="card"><div class="stat-label">Budget remaining</div><div class="stat-value" id="budgetRemaining">$0</div></div>
+      <div class="card"><div class="stat-label">Planned budget</div><div class="stat-value" id="budgetPlanned">€0</div></div>
+      <div class="card"><div class="stat-label">Actual spending</div><div class="stat-value" id="budgetActual">€0</div></div>
+      <div class="card"><div class="stat-label">Budget remaining</div><div class="stat-value" id="budgetRemaining">€0</div></div>
       <div class="card"><div class="stat-label">Categories tracked</div><div class="stat-value" id="budgetCount">0</div></div>
     </div>
     <div class="card"><div class="toolbar"><select id="budgetMonth"></select></div><div class="table-wrap"><table><thead><tr><th>Category</th><th>Planned</th><th>Actual</th><th>Remaining</th><th>Progress</th><th></th></tr></thead><tbody id="budgetRows"></tbody></table></div></div>
@@ -176,9 +250,9 @@ button,.btn{touch-action:manipulation}
   <section class="page" id="page-savings">
     <div class="section-title"><div><h2>Savings goals</h2><p>Build progress through small, consistent contributions.</p></div><button class="btn" data-add="goal">＋ Add savings goal</button></div>
     <div class="grid stats">
-      <div class="card"><div class="stat-label">Total saved</div><div class="stat-value" id="savedTotal">$0</div></div>
-      <div class="card"><div class="stat-label">Total target</div><div class="stat-value" id="targetTotal">$0</div></div>
-      <div class="card"><div class="stat-label">Still to save</div><div class="stat-value" id="toSave">$0</div></div>
+      <div class="card"><div class="stat-label">Total saved</div><div class="stat-value" id="savedTotal">€0</div></div>
+      <div class="card"><div class="stat-label">Total target</div><div class="stat-value" id="targetTotal">€0</div></div>
+      <div class="card"><div class="stat-label">Still to save</div><div class="stat-value" id="toSave">€0</div></div>
       <div class="card"><div class="stat-label">Active goals</div><div class="stat-value" id="goalCount">0</div></div>
     </div>
     <div class="card"><div id="goalList"><div class="empty">No savings goals yet. Create your first shared goal.</div></div></div>
@@ -224,7 +298,7 @@ button,.btn{touch-action:manipulation}
       <div class="card"><h2>Household settings</h2><div class="form-grid" style="margin-top:15px"><div class="field"><label>Household name</label><input id="householdName" placeholder="Our household"></div><div class="field"><label>Currency</label><select id="currency"><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Pound</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option><option value="CHF">CHF — Swiss Franc</option></select></div><div class="field"><label>Partner 1</label><input id="partner1" placeholder="Partner 1"></div><div class="field"><label>Partner 2</label><input id="partner2" placeholder="Partner 2"></div></div><div style="margin-top:14px"><button class="btn" id="saveSettings">Save settings</button></div></div>
       <div class="card"><h2>Back up your data</h2><p class="sub">Your information is stored in this browser on this device. Export a backup regularly.</p><div style="display:flex;gap:9px;flex-wrap:wrap;margin:18px 0"><button class="btn" id="exportData">Download backup</button><button class="btn secondary" id="importButton">Restore backup</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="sub">A backup file contains your household's financial information. Keep it somewhere private.</p><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h2>Demo data</h2><p class="sub">The prototype starts with sample transactions so you can explore the dashboard. Remove them when you're ready to use your own figures.</p><button class="btn danger" id="clearData" style="margin-top:12px">Clear all household data</button></div>
     </div>
-    <div class="card" style="margin-top:16px"><h2>About this prototype</h2><p class="sub">Version 0.2 · Standalone browser prototype. No account, server sync, bank connection or payment processing. Do not enter sensitive real financial information until the production security model is implemented.</p></div>
+    <div class="card" style="margin-top:16px"><h2>About this prototype</h2><p class="sub">Version 0.3 · Premium light interface · Standalone browser prototype. No account, server sync, bank connection or payment processing. Do not enter sensitive real financial information until the production security model is implemented.</p></div>
   </section>
   <footer>THE COUPLES MONEY RESET · A practical way to plan money together.</footer>
 </main>
@@ -233,11 +307,11 @@ button,.btn{touch-action:manipulation}
 <div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">Add item</h3><button class="close" id="closeModal">×</button></div><form id="itemForm"><div class="form-grid" id="formFields"></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelModal">Cancel</button><button class="btn" type="submit">Save</button></div></form></div></div>
 <script>
 const KEY='cmr_prototype_v1';
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const monthNow=()=>today().slice(0,7);
 const id=()=>Math.random().toString(36).slice(2,10);
-const blank=()=>({settings:{name:'Our household',currency:'USD',partner1:'Partner 1',partner2:'Partner 2'},income:[],expenses:[],budgets:[],goals:[],moneyDates:[],agreements:[],agreement:''});
-function sample(){let d=monthNow();return {settings:{name:'Our household',currency:'USD',partner1:'Alex',partner2:'Sam'},income:[{id:id(),date:d+'-01',source:'Monthly salary',person:'Alex',frequency:'Monthly',amount:3400},{id:id(),date:d+'-01',source:'Monthly salary',person:'Sam',frequency:'Monthly',amount:2800}],expenses:[{id:id(),date:d+'-02',description:'Rent / mortgage',category:'Housing',type:'shared',paidBy:'Alex',amount:1550},{id:id(),date:d+'-04',description:'Groceries',category:'Groceries',type:'shared',paidBy:'Sam',amount:460},{id:id(),date:d+'-06',description:'Electricity & water',category:'Utilities',type:'shared',paidBy:'Alex',amount:190},{id:id(),date:d+'-08',description:'Transport',category:'Transport',type:'personal',paidBy:'Sam',amount:180},{id:id(),date:d+'-10',description:'Eating out',category:'Dining',type:'shared',paidBy:'Alex',amount:120}],budgets:[{id:id(),category:'Housing',amount:1600},{id:id(),category:'Groceries',amount:550},{id:id(),category:'Utilities',amount:250},{id:id(),category:'Transport',amount:300},{id:id(),category:'Dining',amount:180},{id:id(),category:'Savings',amount:500}],goals:[{id:id(),name:'Emergency fund',target:5000,saved:1250},{id:id(),name:'Summer holiday',target:2500,saved:650}],moneyDates:[],agreements:[],agreement:''};}
+const blank=()=>({settings:{name:'Our household',currency:'EUR',partner1:'Partner 1',partner2:'Partner 2'},income:[],expenses:[],budgets:[],goals:[],moneyDates:[],agreements:[],agreement:''});
+function sample(){let d=monthNow();return {settings:{name:'Our household',currency:'EUR',partner1:'Alex',partner2:'Sam'},income:[{id:id(),date:d+'-01',source:'Monthly salary',person:'Alex',frequency:'Monthly',amount:3400},{id:id(),date:d+'-01',source:'Monthly salary',person:'Sam',frequency:'Monthly',amount:2800}],expenses:[{id:id(),date:d+'-02',description:'Rent / mortgage',category:'Housing',type:'shared',paidBy:'Alex',amount:1550},{id:id(),date:d+'-04',description:'Groceries',category:'Groceries',type:'shared',paidBy:'Sam',amount:460},{id:id(),date:d+'-06',description:'Electricity & water',category:'Utilities',type:'shared',paidBy:'Alex',amount:190},{id:id(),date:d+'-08',description:'Transport',category:'Transport',type:'personal',paidBy:'Sam',amount:180},{id:id(),date:d+'-10',description:'Eating out',category:'Dining',type:'shared',paidBy:'Alex',amount:120}],budgets:[{id:id(),category:'Housing',amount:1600},{id:id(),category:'Groceries',amount:550},{id:id(),category:'Utilities',amount:250},{id:id(),category:'Transport',amount:300},{id:id(),category:'Dining',amount:180},{id:id(),category:'Savings',amount:500}],goals:[{id:id(),name:'Emergency fund',target:5000,saved:1250},{id:id(),name:'Summer holiday',target:2500,saved:650}],moneyDates:[],agreements:[],agreement:''};}
 let data;
 try{data=JSON.parse(localStorage.getItem(KEY))||sample();}catch(e){data=sample();}
 function normalizeData(){
@@ -250,7 +324,7 @@ function normalizeData(){
 }
 normalizeData();
 function persist(){localStorage.setItem(KEY,JSON.stringify(data));}
-function money(n){return new Intl.NumberFormat(undefined,{style:'currency',currency:data.settings.currency||'USD',maximumFractionDigits:0}).format(Number(n)||0)}
+function money(n){return new Intl.NumberFormat(undefined,{style:'currency',currency:data.settings.currency||'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function sum(a){return a.reduce((x,y)=>x+(Number(y.amount)||0),0)}
 function monthFilter(arr,m){return arr.filter(x=>(x.date||'').slice(0,7)===m)}
@@ -258,7 +332,7 @@ let currentPage='dashboard';
 function go(page){currentPage=page;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));let titles={dashboard:'Good evening.',income:'Income for your household',expenses:'Where your money goes',budget:'Plan your month together',savings:'Make room for your goals',moneydate:'A better money conversation',settings:'Make this space yours'};document.getElementById('pageTitle').textContent=titles[page];document.getElementById('eyebrow').textContent=page==='dashboard'?'YOUR HOUSEHOLD AT A GLANCE':page.toUpperCase().replace('MONEYDATE','MONEY DATE');render();}
 document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
 document.addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(b)go(b.dataset.go);let a=e.target.closest('[data-add]');if(a)openModal(a.dataset.add);});
-function fillMonthSelect(el){if(!el)return;let val=el.value||monthNow();let opts=[];for(let i=-6;i<=6;i++){let d=new Date();d.setDate(1);d.setMonth(d.getMonth()+i);let v=d.toISOString().slice(0,7);opts.push(`<option value="${v}">${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</option>`)}el.innerHTML=opts.join('');el.value=val;}
+function fillMonthSelect(el){if(!el)return;let val=el.value||monthNow();let opts=[];for(let i=-6;i<=6;i++){let d=new Date();d.setDate(1);d.setMonth(d.getMonth()+i);let v=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');opts.push(`<option value="${v}">${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</option>`)}el.innerHTML=opts.join('');el.value=val;}
 ['incomeMonth','expenseMonth','budgetMonth'].forEach(x=>{let el=document.getElementById(x);fillMonthSelect(el);el.addEventListener('change',render)});
 function render(){document.getElementById('monthLabel').textContent=new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'});let m=monthNow(),inc=sum(monthFilter(data.income,m)),exp=sum(monthFilter(data.expenses,m)),left=inc-exp,rate=inc?Math.max(-100,Math.round(left/inc*100)):0;
 document.getElementById('statIncome').textContent=money(inc);document.getElementById('statExpenses').textContent=money(exp);document.getElementById('statLeft').textContent=money(left);document.getElementById('statLeft').className='stat-value '+(left<0?'negative':'positive');document.getElementById('statRate').textContent=rate+'%';document.getElementById('spendAmount').textContent=money(exp);document.getElementById('incomeSmall').textContent=money(inc);document.getElementById('expenseSmall').textContent=money(exp);document.getElementById('leftSmall').textContent=money(left);document.getElementById('spendBar').style.width=(inc?Math.min(100,exp/inc*100):0)+'%';document.getElementById('spendTag').textContent=inc&&exp>inc?'Over income':inc?'Within income':'Add income';document.getElementById('leftSmall').className='amount '+(left<0?'negative':'positive');
@@ -401,6 +475,83 @@ document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.strin
 document.getElementById('importButton').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.settings||!Array.isArray(x.income)||!Array.isArray(x.expenses))throw Error();data=x;normalizeData();persist();render();alert('Backup restored.');}catch(err){alert('This backup file is not valid.');}e.target.value='';};
 document.getElementById('clearData').onclick=()=>{if(confirm('This permanently clears all data saved by this prototype in this browser. Download a backup first if needed.')){data=blank();persist();render();alert('Household data cleared.');}};
+
+// UX improvements: edit existing income, expenses and savings goals; preserve IDs and stored data.
+let editingRecord=null;
+function editRecord(kind,key){
+  const collection=kind==='income'?'income':kind==='expense'?'expenses':'goals';
+  const item=data[collection].find(x=>x.id===key);if(!item)return;
+  editingRecord={kind,key};
+  openModal(kind);
+  const form=document.getElementById('itemForm');
+  Object.entries(item).forEach(([name,value])=>{
+    const field=form.elements.namedItem(name);
+    if(field)field.value=value;
+  });
+  document.getElementById('modalTitle').textContent=kind==='income'?'Edit household income':kind==='expense'?'Edit household expense':'Edit savings goal';
+}
+window.editRecord=editRecord;
+
+function renderIncome(){
+  const m=document.getElementById('incomeMonth').value||monthNow(),arr=monthFilter(data.income,m);
+  const recurring=arr.reduce((t,x)=>t+monthlyEquivalent(x),0),actual=sum(arr);
+  document.getElementById('incomeMonthlyEquivalent').textContent=money(recurring);
+  document.getElementById('incomeActualSelected').textContent=money(actual);
+  document.getElementById('incomeRows').innerHTML=arr.length?arr.map(x=>`<tr>
+   <td data-label="Date">${esc(x.date)}</td><td data-label="Source">${esc(x.source)}</td><td data-label="Person">${esc(x.person)}</td>
+   <td data-label="Frequency">${esc(x.frequency||'Monthly')}</td><td data-label="Amount received" class="amount">${money(x.amount)}</td>
+   <td data-label="Monthly equivalent" class="amount">${String(x.frequency||'Monthly').toLowerCase()==='one-off'?'—':money(monthlyEquivalent(x))}</td>
+   <td data-label="Action"><div class="history-actions"><button class="btn secondary small" onclick="editRecord('income','${x.id}')">Edit</button><button class="btn danger small" onclick="removeItem('income','${x.id}')">Delete</button></div></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No income recorded for this month.</td></tr>';
+}
+function renderExpenses(){
+ const m=document.getElementById('expenseMonth').value||monthNow(),t=document.getElementById('expenseType').value;
+ const arr=monthFilter(data.expenses,m).filter(x=>t==='all'||x.type===t);
+ document.getElementById('expenseRows').innerHTML=arr.length?arr.map(x=>`<tr>
+ <td data-label="Date">${esc(x.date)}</td><td data-label="Description">${esc(x.description)}</td><td data-label="Category">${esc(x.category)}</td>
+ <td data-label="Type"><span class="tag ${x.type==='personal'?'personal':''}">${esc(x.type)}</span></td><td data-label="Paid by">${esc(x.paidBy)}</td>
+ <td data-label="Amount" class="amount">${money(x.amount)}</td><td data-label="Action"><div class="history-actions"><button class="btn secondary small" onclick="editRecord('expense','${x.id}')">Edit</button><button class="btn danger small" onclick="removeItem('expenses','${x.id}')">Delete</button></div></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No expenses match this view.</td></tr>';
+}
+function renderGoals(){
+ const saved=sum(data.goals.map(x=>({amount:x.saved}))),target=sum(data.goals.map(x=>({amount:x.target})));
+ document.getElementById('savedTotal').textContent=money(saved);document.getElementById('targetTotal').textContent=money(target);
+ document.getElementById('toSave').textContent=money(Math.max(0,target-saved));document.getElementById('goalCount').textContent=data.goals.length;
+ document.getElementById('goalList').innerHTML=data.goals.length?data.goals.map(g=>`<div class="goal">
+ <div class="goal-top"><div><strong>${esc(g.name)}</strong><small style="display:block">${money(g.saved)} saved of ${money(g.target)}</small></div>
+ <div class="history-actions"><button class="btn secondary small" onclick="editRecord('goal','${g.id}')">Edit</button><button class="btn secondary small" onclick="contribute('${g.id}')">＋ Add savings</button></div></div>
+ <div class="bar gold"><span style="width:${g.target?Math.min(100,g.saved/g.target*100):0}%"></span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:7px;color:var(--muted);font-size:11px"><span>${g.target?Math.round(g.saved/g.target*100):0}% complete</span><button class="btn danger small" onclick="removeItem('goals','${g.id}')">Delete goal</button></div></div>`).join(''):'<div class="empty">No savings goals yet.</div>';
+}
+document.getElementById('itemForm').onsubmit=e=>{
+ e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());
+ const collection=modalKind==='income'?'income':modalKind==='expense'?'expenses':modalKind==='goal'?'goals':'budgets';
+ if(['income','expense'].includes(modalKind))f.amount=Number(f.amount);
+ if(modalKind==='goal'){f.target=Number(f.target);f.saved=Number(f.saved||0);}
+ if(editingRecord){
+   const item=data[collection].find(x=>x.id===editingRecord.key);
+   if(item)Object.assign(item,f);
+   editingRecord=null;
+ }else if(modalKind==='income'||modalKind==='expense'||modalKind==='goal'){
+   data[collection].push({...f,id:id()});
+ }else if(modalKind==='budget'){
+   f.amount=Number(f.amount);
+   const duplicate=data.budgets.some(x=>x.id!==editingBudgetId&&String(x.category).toLowerCase()===String(f.category).toLowerCase());
+   if(duplicate){alert('A budget line already exists for this category. Edit the existing line instead.');return;}
+   if(editingBudgetId){const item=data.budgets.find(x=>x.id===editingBudgetId);if(item)Object.assign(item,f);}
+   else data.budgets.push({...f,id:id()});
+   editingBudgetId=null;
+ }
+ persist();closeModal();render();
+};
+// Quick add opens a small choice instead of silently assuming every new item is an expense.
+document.getElementById('quickAdd').onclick=()=>{
+ const choice=prompt('What would you like to add? Type INCOME or EXPENSE.','EXPENSE');
+ if(choice===null)return;
+ const v=choice.trim().toLowerCase();
+ if(v==='income'||v==='i')openModal('income');
+ else if(v==='expense'||v==='e')openModal('expense');
+ else alert('Please enter INCOME or EXPENSE.');
+};
+
 render();document.getElementById('agreementDate').value=today();
 </script>
 </body>
