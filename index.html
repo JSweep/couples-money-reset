@@ -775,16 +775,6 @@ document.getElementById('itemForm').onsubmit=e=>{
  }
  persist();closeModal();render();
 };
-// Quick add opens a small choice instead of silently assuming every new item is an expense.
-document.getElementById('quickAdd').onclick=()=>{
- const choice=prompt('What would you like to add? Type INCOME or EXPENSE.','EXPENSE');
- if(choice===null)return;
- const v=choice.trim().toLowerCase();
- if(v==='income'||v==='i')openModal('income');
- else if(v==='expense'||v==='e')openModal('expense');
- else alert('Please enter INCOME or EXPENSE.');
-};
-
 render();document.getElementById('agreementDate').value=today();
 </script>
 </body>
