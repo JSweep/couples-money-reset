@@ -507,7 +507,7 @@ body{background:linear-gradient(180deg,#f1f5ef 0,#f7f8f5 42%,#f3f6f2 100%)}
     <div class="section-title"><div><h2>Settings & backup</h2><p>Control your household preferences and your data.</p></div></div>
     <div class="grid two">
       <div class="card"><h2>Household settings</h2><div class="form-grid" style="margin-top:15px"><div class="field"><label>Household name</label><input id="householdName" placeholder="Our household"></div><div class="field"><label>Currency</label><select id="currency"><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Pound</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option><option value="CHF">CHF — Swiss Franc</option></select></div><div class="field"><label>Partner 1</label><input id="partner1" placeholder="Partner 1"></div><div class="field"><label>Partner 2</label><input id="partner2" placeholder="Partner 2"></div></div><div style="margin-top:14px"><button class="btn" id="saveSettings">Save settings</button></div></div>
-      <div class="card"><h2>Back up your data</h2><p class="sub">Your information is stored in this browser on this device. Export a backup regularly.</p><div style="display:flex;gap:9px;flex-wrap:wrap;margin:18px 0"><button class="btn" id="exportData">Download backup</button><button class="btn secondary" id="importButton">Restore backup</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="sub">A backup file contains your household's financial information. Keep it somewhere private.</p><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h2>Demo data</h2><p class="sub">The prototype starts with sample transactions so you can explore the dashboard. Remove them when you're ready to use your own figures.</p><button class="btn danger" id="clearData" style="margin-top:12px">Clear all household data</button></div>
+      <div class="card"><h2>Expense categories</h2><p class="sub">Create, rename or archive categories. Archived categories stay in your history and reports.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><input id="newCategoryName" placeholder="New category name" style="flex:1;min-width:150px"><button class="btn" id="addCategoryButton" type="button">Add category</button></div><div id="categoryManagerList"></div></div><div class="card"><h2>Back up your data</h2><p class="sub">Your information is stored in this browser on this device. Export a backup regularly.</p><div style="display:flex;gap:9px;flex-wrap:wrap;margin:18px 0"><button class="btn" id="exportData">Download backup</button><button class="btn secondary" id="importButton">Restore backup</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="sub">A backup file contains your household's financial information. Keep it somewhere private.</p><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h2>Demo data</h2><p class="sub">The prototype starts with sample transactions so you can explore the dashboard. Remove them when you're ready to use your own figures.</p><button class="btn danger" id="clearData" style="margin-top:12px">Clear all household data</button></div>
     </div>
     <div class="card" style="margin-top:16px"><h2>About this prototype</h2><p class="sub">Version 0.3 · Premium light interface · Standalone browser prototype. No account, server sync, bank connection or payment processing. Do not enter sensitive real financial information until the production security model is implemented.</p></div>
   </section>
@@ -533,13 +533,22 @@ const KEY='cmr_prototype_v1';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const monthNow=()=>today().slice(0,7);
 const id=()=>Math.random().toString(36).slice(2,10);
-const blank=()=>({settings:{name:'Our household',currency:'EUR',partner1:'Partner 1',partner2:'Partner 2'},income:[],expenses:[],budgets:[],goals:[],moneyDates:[],agreements:[],agreement:''});
+const blank=()=>({settings:{name:'Our household',currency:'EUR',partner1:'Partner 1',partner2:'Partner 2'},income:[],expenses:[],budgets:[],goals:[],moneyDates:[],agreements:[],agreement:'',categories:[],archivedCategories:[]});
 function sample(){let d=monthNow();return {settings:{name:'Our household',currency:'EUR',partner1:'Alex',partner2:'Sam'},income:[{id:id(),date:d+'-01',source:'Monthly salary',person:'Alex',frequency:'Monthly',amount:3400},{id:id(),date:d+'-01',source:'Monthly salary',person:'Sam',frequency:'Monthly',amount:2800}],expenses:[{id:id(),date:d+'-02',description:'Rent / mortgage',category:'Housing',type:'shared',paidBy:'Alex',amount:1550},{id:id(),date:d+'-04',description:'Groceries',category:'Groceries',type:'shared',paidBy:'Sam',amount:460},{id:id(),date:d+'-06',description:'Electricity & water',category:'Utilities',type:'shared',paidBy:'Alex',amount:190},{id:id(),date:d+'-08',description:'Transport',category:'Transport',type:'personal',paidBy:'Sam',amount:180},{id:id(),date:d+'-10',description:'Eating out',category:'Dining',type:'shared',paidBy:'Alex',amount:120}],budgets:[{id:id(),category:'Housing',amount:1600},{id:id(),category:'Groceries',amount:550},{id:id(),category:'Utilities',amount:250},{id:id(),category:'Transport',amount:300},{id:id(),category:'Dining',amount:180},{id:id(),category:'Savings',amount:500}],goals:[{id:id(),name:'Emergency fund',target:5000,saved:1250},{id:id(),name:'Summer holiday',target:2500,saved:650}],moneyDates:[],agreements:[],agreement:''};}
 let data;
 try{data=JSON.parse(localStorage.getItem(KEY))||sample();}catch(e){data=sample();}
+const DEFAULT_CATEGORIES=['Housing','Utilities','Groceries','Transport','Insurance','Healthcare','Childcare','Dining','Personal care','Entertainment','Debt payments','Savings','Other'];
 function normalizeData(){
   if(!Array.isArray(data.moneyDates))data.moneyDates=[];
   if(!Array.isArray(data.agreements))data.agreements=[];
+  if(!Array.isArray(data.categories))data.categories=[...DEFAULT_CATEGORIES];
+  if(!Array.isArray(data.archivedCategories))data.archivedCategories=[];
+  const known=new Set(data.categories.map(x=>String(x).toLowerCase()));
+  [...(data.expenses||[]).map(x=>x.category),...(data.budgets||[]).map(x=>x.category)].filter(Boolean).forEach(name=>{
+    if(!known.has(String(name).toLowerCase())){data.categories.push(String(name));known.add(String(name).toLowerCase());}
+  });
+  data.categories=data.categories.filter((x,i,a)=>x&&a.findIndex(y=>String(y).toLowerCase()===String(x).toLowerCase())===i);
+  data.archivedCategories=data.archivedCategories.filter(x=>data.categories.some(c=>c.toLowerCase()===String(x).toLowerCase()));
   // Preserve the old single-agreement field by migrating it once into the new history.
   if(String(data.agreement||'').trim() && data.agreements.length===0){
     data.agreements.push({id:id(),text:String(data.agreement),date:'',status:'active',moneyDateId:'',legacy:true});
@@ -678,7 +687,56 @@ function renderBudget(){
   }).join(''):'<tr><td colspan="6" class="empty">No budget categories yet.</td></tr>';
 }
 function renderGoals(){let saved=sum(data.goals.map(x=>({amount:x.saved}))),target=sum(data.goals.map(x=>({amount:x.target})));document.getElementById('savedTotal').textContent=money(saved);document.getElementById('targetTotal').textContent=money(target);document.getElementById('toSave').textContent=money(Math.max(0,target-saved));document.getElementById('goalCount').textContent=data.goals.length;document.getElementById('goalList').innerHTML=data.goals.length?data.goals.map(g=>`<div class="goal"><div class="goal-top"><div><strong>${esc(g.name)}</strong><small style="display:block">${money(g.saved)} saved of ${money(g.target)}</small></div><button class="btn secondary small" onclick="contribute('${g.id}')">＋ Add savings</button></div><div class="bar gold"><span style="width:${g.target?Math.min(100,g.saved/g.target*100):0}%"></span></div><div style="display:flex;justify-content:space-between;margin-top:6px;color:var(--muted);font-size:11px"><span>${g.target?Math.round(g.saved/g.target*100):0}% complete</span><button class="btn danger small" onclick="removeItem('goals','${g.id}')">Delete goal</button></div></div>`).join(''):'<div class="empty">No savings goals yet.</div>';}
-function renderSettings(){document.getElementById('householdName').value=data.settings.name||'';document.getElementById('currency').value=data.settings.currency||'USD';document.getElementById('partner1').value=data.settings.partner1||'';document.getElementById('partner2').value=data.settings.partner2||'';}
+function renderSettings(){
+  document.getElementById('householdName').value=data.settings.name||'';
+  document.getElementById('currency').value=data.settings.currency||'USD';
+  document.getElementById('partner1').value=data.settings.partner1||'';
+  document.getElementById('partner2').value=data.settings.partner2||'';
+  const list=document.getElementById('categoryManagerList');
+  if(list)list.innerHTML=data.categories.map(name=>{
+    const archived=data.archivedCategories.includes(name);
+    const lastUse=data.expenses.filter(x=>x.category===name&&x.date).map(x=>x.date).sort().pop();
+    const stale=!archived&&(!lastUse||((Date.now()-new Date(lastUse+'T23:59:59').getTime())>365*86400000));
+    const status=archived?'<span class="tag">Archived</span>':stale?'<span class="tag personal">Not used for 12+ months</span>':'<span class="tag">Active</span>';
+    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap"><div><strong>${esc(name)}</strong><div style="margin-top:4px">${status}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn secondary small" onclick="renameCategory(decodeURIComponent('${encodeURIComponent(name)}'))">Rename</button><button class="btn secondary small" onclick="toggleCategoryArchive(decodeURIComponent('${encodeURIComponent(name)}'))">${archived?'Restore':'Archive'}</button></div></div>`;
+  }).join('')||'<div class="empty">No categories yet.</div>';
+}
+function addCategory(name){
+  name=String(name||'').trim();
+  if(!name){alert('Enter a category name.');return false;}
+  if(data.categories.some(x=>x.toLowerCase()===name.toLowerCase())){alert('This category already exists.');return false;}
+  data.categories.push(name);data.archivedCategories=data.archivedCategories.filter(x=>x.toLowerCase()!==name.toLowerCase());persist();renderSettings();return true;
+}
+window.createCategoryFromTransaction=function(){
+  const name=prompt('Name your new category:');
+  if(name===null)return;
+  if(addCategory(name)){
+    const select=document.querySelector('#itemForm select[name="category"]');
+    if(select){select.innerHTML=activeCategoryOptions().map(x=>`<option value="${esc(x[0])}">${esc(x[1])}</option>`).join('');select.value=name.trim();}
+  }
+};
+window.renameCategory=function(oldName){
+  const next=prompt('Rename category:',oldName);
+  if(next===null)return;
+  const name=next.trim();
+  if(!name||name.toLowerCase()===oldName.toLowerCase())return;
+  if(data.categories.some(x=>x.toLowerCase()===name.toLowerCase())){alert('A category with this name already exists.');return;}
+  data.categories=data.categories.map(x=>x===oldName?name:x);
+  data.expenses.forEach(x=>{if(x.category===oldName)x.category=name;});
+  data.budgets.forEach(x=>{if(x.category===oldName)x.category=name;});
+  data.archivedCategories=data.archivedCategories.map(x=>x===oldName?name:x);
+  persist();render();
+};
+window.toggleCategoryArchive=function(name){
+  const archived=data.archivedCategories.includes(name);
+  if(!archived&&!confirm('Archive "'+name+'"? It will no longer appear when adding a transaction or budget, but existing records and reports will be preserved.'))return;
+  data.archivedCategories=archived?data.archivedCategories.filter(x=>x!==name):[...data.archivedCategories,name];
+  persist();render();
+};
+document.getElementById('addCategoryButton').onclick=()=>{
+  const input=document.getElementById('newCategoryName');
+  if(addCategory(input.value)){input.value='';render();}
+};
 function removeItem(k,i){if(confirm('Delete this item?')){data[k]=data[k].filter(x=>x.id!==i);persist();render();}}
 window.removeItem=removeItem;
 window.contribute=function(i){let g=data.goals.find(x=>x.id===i);let n=prompt('How much would you like to add to '+g.name+'?');if(n!==null&&Number(n)>0){g.saved=Number(g.saved)+Number(n);persist();render();}};
@@ -687,10 +745,11 @@ const commonDate=()=>`<div class="field"><label>Date</label><input name="date" t
 function field(label,name,type='text',extra=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" ${extra}></div>`}
 function selectField(label,name,opts){return `<div class="field"><label>${label}</label><select name="${name}">${opts.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></div>`}
 let editingBudgetId=null;
-const budgetCategories=[['Housing','Housing'],['Utilities','Utilities'],['Groceries','Groceries'],['Transport','Transport'],['Insurance','Insurance'],['Healthcare','Healthcare'],['Childcare','Childcare'],['Dining','Dining'],['Personal care','Personal care'],['Entertainment','Entertainment'],['Debt payments','Debt payments'],['Savings','Savings'],['Other','Other']];
-function budgetCategoryField(){return `<div class="field"><label>Category</label><select name="category" required><option value="" disabled selected>Select a category</option>${budgetCategories.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></div>`;}
+function activeCategoryOptions(){return data.categories.filter(x=>!data.archivedCategories.includes(x)).map(x=>[x,x]);}
+function categoryField(label='Category',includeCreate=false){return `<div class="field"><label>${label}</label><div style="display:flex;gap:7px;align-items:center"><select name="category" required style="flex:1">${activeCategoryOptions().map(x=>`<option value="${esc(x[0])}">${esc(x[1])}</option>`).join('')}</select>${includeCreate?'<button type="button" class="btn secondary small" onclick="createCategoryFromTransaction()" aria-label="Create category">+</button>':''}</div></div>`;}
+function budgetCategoryField(){return categoryField('Category',false);}
 function openModal(kind){modalKind=kind;if(kind!=='budget')editingBudgetId=null;document.getElementById('itemForm').reset();let title='',fields='';if(kind==='income'){title='Add household income';fields=commonDate()+field('Income source','source')+selectField('Received by','person',[[data.settings.partner1,data.settings.partner1],[data.settings.partner2,data.settings.partner2],['Both','Both']])+`<div class="field"><label>Frequency</label><select name="frequency" id="incomeFrequency"><option value="Monthly">Monthly</option><option value="Weekly">Weekly</option><option value="Bi-weekly">Bi-weekly</option><option value="Annual">Annual (once per year)</option><option value="One-off">One-off</option></select></div><div class="field full"><label id="incomeAmountLabel" for="incomeAmount">Amount received per month</label><input id="incomeAmount" name="amount" type="number" min="0" step="0.01" inputmode="decimal" required><small id="incomeAmountHint" style="color:var(--muted);font-size:11px">Enter the amount you receive each month.</small></div>`;}
-if(kind==='expense'){title='Add household expense';fields=commonDate()+field('Description','description')+selectField('Category','category',[['Housing','Housing'],['Utilities','Utilities'],['Groceries','Groceries'],['Transport','Transport'],['Insurance','Insurance'],['Healthcare','Healthcare'],['Childcare','Childcare'],['Dining','Dining'],['Personal care','Personal care'],['Entertainment','Entertainment'],['Debt payments','Debt payments'],['Other','Other']])+selectField('Expense type','type',[['shared','Shared'],['personal','Personal']])+selectField('Paid by','paidBy',[[data.settings.partner1,data.settings.partner1],[data.settings.partner2,data.settings.partner2],['Joint account','Joint account']])+field('Amount','amount','number','min="0" step="0.01" required');}
+if(kind==='expense'){title='Add household expense';fields=commonDate()+field('Description','description')+categoryField('Category',true)+selectField('Expense type','type',[['shared','Shared'],['personal','Personal']])+selectField('Paid by','paidBy',[[data.settings.partner1,data.settings.partner1],[data.settings.partner2,data.settings.partner2],['Joint account','Joint account']])+field('Amount','amount','number','min="0" step="0.01" required');}
 if(kind==='budget'){title=editingBudgetId?'Edit monthly budget line':'Add monthly budget line';fields=budgetCategoryField()+field('Planned monthly amount','amount','number','min="0" step="0.01" required');}
 if(kind==='goal'){title='Create a savings goal';fields=field('Goal name','name')+field('Target amount','target','number','min="1" step="0.01" required')+field('Already saved','saved','number','min="0" step="0.01" value="0"');}
 document.getElementById('modalTitle').textContent=title;document.getElementById('formFields').innerHTML=fields;if(kind==='income'){const frequency=document.getElementById('incomeFrequency');const updateAmountHelp=()=>{const f=frequency.value;const labels={Monthly:['Amount received per month','Enter the amount you receive each month.'],Weekly:['Amount received per week','Enter one normal weekly payment. The app converts it to a monthly estimate (× 52 ÷ 12).'], 'Bi-weekly':['Amount received every two weeks','Enter one payment received every two weeks. The app converts it to a monthly estimate (× 26 ÷ 12).'],Annual:['Total amount received per year','Enter the full yearly amount. The app divides it by 12 to calculate the monthly equivalent.'],'One-off':['One-off amount received','Enter the full one-time amount. It is included in actual income but excluded from recurring monthly estimates.']};const [label,hint]=labels[f]||labels.Monthly;document.getElementById('incomeAmountLabel').textContent=label;document.getElementById('incomeAmountHint').textContent=hint;};frequency.addEventListener('change',updateAmountHelp);updateAmountHelp();}document.getElementById('modal').classList.add('open');document.getElementById('modal').setAttribute('aria-hidden','false');}
